@@ -1,0 +1,593 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Final Assessment | CyberLab</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080f1e;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+header {
+    background: #101c30;
+    padding: 22px 8%;
+    border-bottom: 1px solid #263a55;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #22d3ee;
+}
+
+.header-label {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: 34px;
+    color: #22d3ee;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.motivation {
+    margin: 22px auto 0;
+    padding: 15px;
+    max-width: 650px;
+    background: linear-gradient(135deg, #102d42, #17263d);
+    border: 1px solid #155e75;
+    border-radius: 10px;
+    color: #a5f3fc;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.quiz-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.info-box {
+    background: #14243b;
+    border: 1px solid #263a55;
+    padding: 16px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+    text-align: center;
+}
+
+.info-box strong {
+    display: block;
+    color: #22d3ee;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.progress-container {
+    background: #1e293b;
+    height: 10px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0891b2, #22d3ee);
+    transition: width 0.3s ease;
+}
+
+.question-card {
+    background: #101c30;
+    border: 1px solid #263a55;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+    transition: 0.2s;
+}
+
+.question-card:focus-within {
+    border-color: #0e7490;
+}
+
+.question-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.question-number {
+    color: #22d3ee;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.question-type {
+    background: #15354a;
+    color: #67e8f9;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.question-card h3 {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #f1f5f9;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #17263d;
+    border: 1px solid #2b405d;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    border-color: #22d3ee;
+    background: #1b304b;
+}
+
+.option:has(input:checked) {
+    border-color: #22d3ee;
+    background: #15354a;
+}
+
+.option input {
+    accent-color: #22d3ee;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.option span {
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.question-status {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+.question-status.answered {
+    color: #4ade80;
+}
+
+.warning {
+    display: none;
+    color: #fecaca;
+    background: #451a1a;
+    border: 1px solid #7f1d1d;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.submit-section {
+    text-align: center;
+    margin: 35px 0 60px;
+}
+
+.submit-btn {
+    background: #06b6d4;
+    color: #06111f;
+    border: none;
+    padding: 15px 42px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn:hover {
+    background: #22d3ee;
+    transform: translateY(-2px);
+}
+
+.submit-note {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #64748b;
+    border-top: 1px solid #263a55;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+
+    .intro h1 {
+        font-size: 27px;
+    }
+
+    .question-card {
+        padding: 18px;
+    }
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .quiz-info {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">CyberLab</div>
+
+    <div class="header-label">
+        🔐 Final Assessment
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="intro">
+
+        <h1>Final Cybersecurity Assessment</h1>
+
+        <p>
+            Test your knowledge across all six CyberLab learning modules.
+            Read each question carefully and select your answers.
+        </p>
+
+        <div class="motivation">
+            🚀 You've completed the learning journey. Now it's time to
+            prove what you've learned. Lock in, future cybersecurity pro!
+        </div>
+
+    </div>
+
+    <div class="quiz-info">
+
+        <div class="info-box">
+            <strong>10</strong>
+            Total Questions
+        </div>
+
+        <div class="info-box">
+            <strong>10</strong>
+            Maximum Marks
+        </div>
+
+        <div class="info-box">
+            <strong>70%</strong>
+            Passing Score
+        </div>
+
+    </div>
+
+    <div class="progress-heading">
+
+        <span>Assessment Progress</span>
+
+        <span id="progressText">0 / 10 answered</span>
+
+    </div>
+
+    <div class="progress-container">
+
+        <div class="progress-bar" id="progressBar"></div>
+
+    </div>
+
+    <form action="/submit-quiz" method="POST" id="quizForm">
+
+        <div class="warning" id="warning">
+
+            ⚠️ Please answer every question before submitting the assessment.
+
+        </div>
+
+        {% for question in questions %}
+
+        <div class="question-card" id="question-{{ loop.index }}">
+
+            <div class="question-top">
+
+                <span class="question-number">
+                    QUESTION {{ loop.index }} / 10
+                </span>
+
+                <span class="question-type">
+
+                    {% if question.type == "multi" %}
+                        Multiple Select
+
+                    {% elif question.type == "true_false" %}
+                        True / False
+
+                    {% else %}
+                        Multiple Choice
+
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+            <h3>
+                {{ question.question }}
+            </h3>
+
+            {% for option in question.options %}
+
+            <label class="option">
+
+                {% if question.type == "multi" %}
+
+                    <input
+                        type="checkbox"
+                        name="{{ question.id }}"
+                        value="{{ option.original_index }}"
+                        class="answer-input"
+                        data-question="{{ question.id }}"
+                    >
+
+                {% else %}
+
+                    <input
+                        type="radio"
+                        name="{{ question.id }}"
+                        value="{{ option.original_index }}"
+                        class="answer-input"
+                        data-question="{{ question.id }}"
+                    >
+
+                {% endif %}
+
+                <span>
+                    {{ option.text }}
+                </span>
+
+            </label>
+
+            {% endfor %}
+
+            <div class="question-status" id="status-{{ loop.index }}">
+                ○ Not answered yet
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <div class="submit-section">
+
+            <button type="submit" class="submit-btn">
+                Submit Assessment →
+            </button>
+
+            <p class="submit-note">
+                Review your answers before submitting.
+                Once submitted, your assessment will be evaluated.
+            </p>
+
+        </div>
+
+    </form>
+
+</div>
+
+<footer>
+
+    CyberLab | Interactive Cybersecurity Learning Platform
+
+</footer>
+
+<script>
+
+const form = document.getElementById("quizForm");
+
+const progressBar = document.getElementById("progressBar");
+
+const progressText = document.getElementById("progressText");
+
+const warning = document.getElementById("warning");
+
+const totalQuestions = 10;
+
+
+function getAnsweredCount() {
+
+    let answered = 0;
+
+    for (let i = 1; i <= totalQuestions; i++) {
+
+        const card = document.getElementById("question-" + i);
+
+        if (card && card.querySelector("input:checked")) {
+            answered++;
+        }
+
+    }
+
+    return answered;
+
+}
+
+
+function updateProgress() {
+
+    const answered = getAnsweredCount();
+
+    const percentage = (answered / totalQuestions) * 100;
+
+    progressBar.style.width = percentage + "%";
+
+    progressText.textContent =
+        answered + " / " + totalQuestions + " answered";
+
+    for (let i = 1; i <= totalQuestions; i++) {
+
+        const card = document.getElementById("question-" + i);
+
+        if (!card) continue;
+
+        const status = document.getElementById("status-" + i);
+
+        const selected = card.querySelector("input:checked");
+
+        if (selected) {
+
+            status.textContent = "✓ Answered";
+
+            status.classList.add("answered");
+
+        } else {
+
+            status.textContent = "○ Not answered yet";
+
+            status.classList.remove("answered");
+
+        }
+
+    }
+
+}
+
+
+document.querySelectorAll(".answer-input").forEach(input => {
+
+    input.addEventListener("change", function() {
+
+        updateProgress();
+
+        warning.style.display = "none";
+
+    });
+
+});
+
+
+form.addEventListener("submit", function(event) {
+
+    const answered = getAnsweredCount();
+
+    if (answered !== totalQuestions) {
+
+        event.preventDefault();
+
+        warning.style.display = "block";
+
+        const firstUnanswered = Array.from(
+            { length: totalQuestions },
+            (_, index) => index + 1
+        ).find(number => {
+
+            const card = document.getElementById(
+                "question-" + number
+            );
+
+            return !card || !card.querySelector("input:checked");
+
+        });
+
+        if (firstUnanswered) {
+
+            document.getElementById(
+                "question-" + firstUnanswered
+            ).scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }
+
+    } else {
+
+        const confirmed = confirm(
+            "Ready to submit your assessment? Make sure you've reviewed your answers!"
+        );
+
+        if (!confirmed) {
+            event.preventDefault();
+        }
+
+    }
+
+});
+
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
+```

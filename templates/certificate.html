@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberLab Certificate</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #080f1e;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #101c30;
+            padding: 20px 8%;
+            border-bottom: 1px solid #263a55;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .name-entry {
+            background: #101c30;
+            border: 1px solid #263a55;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .name-entry h2 {
+            color: #22d3ee;
+            margin-top: 0;
+        }
+
+        .name-entry p {
+            color: #cbd5e1;
+        }
+
+        .name-entry input {
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            border-radius: 7px;
+            border: 1px solid #475569;
+            background: #080f1e;
+            color: white;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .name-entry input:focus {
+            outline: 2px solid #06b6d4;
+        }
+
+        .certificate {
+            background: #f8fafc;
+            color: #172554;
+            padding: 55px 45px;
+            border: 12px double #0891b2;
+            text-align: center;
+            position: relative;
+        }
+
+        .certificate-inner {
+            border: 2px solid #bae6fd;
+            padding: 40px 25px;
+        }
+
+        .certificate-logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: #0891b2;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .certificate h1 {
+            font-size: 39px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        .presented {
+            font-size: 16px;
+            color: #475569;
+        }
+
+        .student-name {
+            font-size: 34px;
+            font-weight: bold;
+            color: #0891b2;
+            margin: 22px 0;
+            border-bottom: 2px solid #94a3b8;
+            display: inline-block;
+            padding: 0 35px 12px;
+            min-width: 250px;
+        }
+
+        .description {
+            max-width: 750px;
+            margin: 20px auto;
+            line-height: 1.9;
+            font-size: 16px;
+            color: #334155;
+        }
+
+        .score {
+            margin: 25px auto;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0e7490;
+        }
+
+        .achievement {
+            font-size: 16px;
+            color: #475569;
+            margin-top: 15px;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 55px;
+            padding: 0 30px;
+        }
+
+        .footer-item {
+            border-top: 2px solid #64748b;
+            padding-top: 10px;
+            min-width: 180px;
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #06b6d4;
+            color: #06111f;
+        }
+
+        .secondary {
+            background: #1e293b;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        @media(max-width: 650px) {
+
+            .certificate {
+                padding: 15px;
+                border-width: 7px;
+            }
+
+            .certificate-inner {
+                padding: 25px 12px;
+            }
+
+            .certificate h1 {
+                font-size: 27px;
+            }
+
+            .student-name {
+                font-size: 25px;
+                min-width: 0;
+            }
+
+            .certificate-footer {
+                flex-direction: column;
+                align-items: center;
+                margin-top: 35px;
+            }
+
+        }
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            header,
+            .buttons,
+            .name-entry {
+                display: none !important;
+            }
+
+            .container {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .certificate {
+                min-height: 100vh;
+                border: 12px double #0891b2;
+                padding: 35px;
+            }
+
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CyberLab</div>
+</header>
+
+<div class="container">
+
+    <div class="name-entry">
+
+        <h2>🎓 Personalise Your Certificate</h2>
+
+        <p>Enter your full name below to display it on your certificate.</p>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Enter your full name"
+            maxlength="60"
+            autocomplete="name"
+        >
+
+        <br>
+
+        <button onclick="updateCertificateName()" class="btn primary">
+            Update Certificate Name
+        </button>
+
+    </div>
+
+    <div class="certificate">
+
+        <div class="certificate-inner">
+
+            <div class="certificate-logo">
+                CYBERLAB
+            </div>
+
+            <h1>Certificate of Completion</h1>
+
+            <p class="subtitle">
+                Interactive Cybersecurity Learning Platform
+            </p>
+
+            <p class="presented">
+                This certificate is proudly presented to
+            </p>
+
+            <div class="student-name" id="studentName">
+                Student Name
+            </div>
+
+            <p class="description">
+
+                For successfully completing all six cybersecurity
+                learning modules and passing the final assessment
+                on the CyberLab Interactive Learning Platform.
+
+            </p>
+
+            <div class="score">
+
+                Final Assessment:
+                {{ result.score }}/{{ result.total }}
+                ({{ result.percentage }}%)
+
+            </div>
+
+            <p class="achievement">
+                Topics covered include cybersecurity fundamentals,
+                reconnaissance, SQL injection, XSS, authentication
+                and security misconfigurations.
+            </p>
+
+            <div class="certificate-footer">
+
+                <div class="footer-item">
+
+                    <strong id="issueDate"></strong>
+
+                    <br>
+
+                    Date of Completion
+
+                </div>
+
+                <div class="footer-item">
+
+                    <strong>CyberLab</strong>
+
+                    <br>
+
+                    Learning Platform
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button onclick="downloadCertificate()" class="btn primary">
+            Print / Save as PDF
+        </button>
+
+        <a href="/" class="btn secondary">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    const nameInput = document.getElementById("nameInput");
+    const studentNameElement = document.getElementById("studentName");
+
+    // Load previously saved name
+    const savedName = localStorage.getItem("cyberlabStudentName");
+
+    if (savedName && savedName.trim()) {
+        nameInput.value = savedName;
+        studentNameElement.textContent = savedName;
+    }
+
+    // Update certificate name
+    function updateCertificateName() {
+
+        const enteredName = nameInput.value.trim();
+
+        if (!enteredName) {
+            alert("Please enter your full name before downloading your certificate.");
+            nameInput.focus();
+            return;
+        }
+
+        localStorage.setItem("cyberlabStudentName", enteredName);
+
+        studentNameElement.textContent = enteredName;
+
+        alert("Your certificate name has been updated successfully!");
+    }
+
+    // Validate name before printing
+    function downloadCertificate() {
+
+        const enteredName = nameInput.value.trim();
+
+        if (!enteredName) {
+            alert("Please enter your name first!");
+            nameInput.focus();
+            return;
+        }
+
+        localStorage.setItem("cyberlabStudentName", enteredName);
+
+        studentNameElement.textContent = enteredName;
+
+        window.print();
+    }
+
+    // Display today's date
+    const today = new Date();
+
+    document.getElementById("issueDate").textContent =
+        today.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        });
+
+</script>
+
+</body>
+</html>

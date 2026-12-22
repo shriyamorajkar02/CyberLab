@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Web Penetration Testing | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1f;
+            color: #e5e7eb;
+        }
+
+        nav {
+            background: #101a2e;
+            padding: 20px 8%;
+            border-bottom: 1px solid #263a59;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .module-label {
+            color: #22d3ee;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin-bottom: 18px;
+            color: white;
+        }
+
+        .intro {
+            color: #aab7cc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #111d33;
+            border: 1px solid #263a59;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #22d3ee;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            background: #081528;
+            border-left: 4px solid #22d3ee;
+            padding: 16px;
+            margin-top: 15px;
+            color: #aab7cc;
+            line-height: 1.7;
+        }
+
+        .next-section {
+            text-align: center;
+            background: #11243a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 35px;
+        }
+
+        .next-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .next-section p {
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #06b6d4;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #22d3ee;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            border-top: 1px solid #263a59;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CyberLab</div>
+        <a href="/learn">Learning Hub</a>
+    </nav>
+
+    <div class="container">
+
+        <a href="/learn" class="back-link">← Back to Learning Hub</a>
+
+        <div class="module-label">MODULE 01 · INTRODUCTION</div>
+
+        <h1>Introduction to Web Penetration Testing</h1>
+
+        <p class="intro">
+            Welcome to CyberLab! In this module, you'll learn
+            the fundamentals of web penetration testing,
+            understand its importance and explore how ethical
+            hackers identify security weaknesses in websites.
+        </p>
+
+        <div class="content-box">
+            <h2>1. What is Web Penetration Testing?</h2>
+
+            <p>
+                Web penetration testing is the process of
+                checking a website or web application for
+                security vulnerabilities by performing
+                controlled security tests.
+            </p>
+
+            <div class="example">
+                Example: A security tester checks whether a
+                website has weak login security or exposes
+                sensitive information.
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Why is Penetration Testing Important?</h2>
+
+            <ul>
+                <li>Identifies security vulnerabilities.</li>
+                <li>Protects sensitive user information.</li>
+                <li>Helps prevent unauthorized access.</li>
+                <li>Improves website security.</li>
+                <li>Builds user trust and confidence.</li>
+                <li>Helps organizations reduce security risks.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Types of Penetration Testing</h2>
+
+            <ul>
+                <li>
+                    <strong>Black Box Testing:</strong>
+                    The tester has little or no prior knowledge
+                    of the target system.
+                </li>
+
+                <li>
+                    <strong>White Box Testing:</strong>
+                    The tester has detailed information about
+                    the system, including its internal structure.
+                </li>
+
+                <li>
+                    <strong>Grey Box Testing:</strong>
+                    The tester has limited knowledge or access
+                    to the system.
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Phases of Penetration Testing</h2>
+
+            <ul>
+                <li>
+                    <strong>Planning:</strong>
+                    Define the scope, objectives and permission
+                    for testing.
+                </li>
+
+                <li>
+                    <strong>Reconnaissance:</strong>
+                    Collect information about the target.
+                </li>
+
+                <li>
+                    <strong>Scanning:</strong>
+                    Identify possible weaknesses and exposed
+                    services.
+                </li>
+
+                <li>
+                    <strong>Vulnerability Assessment:</strong>
+                    Analyze identified weaknesses.
+                </li>
+
+                <li>
+                    <strong>Reporting:</strong>
+                    Document findings and suggest security
+                    improvements.
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>5. What is Ethical Hacking?</h2>
+
+            <p>
+                Ethical hacking is the authorized practice of
+                testing computer systems, networks and
+                applications to identify security weaknesses.
+                Ethical hackers use their knowledge to help
+                organizations improve security.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h2>6. Ethical Rules to Follow</h2>
+
+            <ul>
+                <li>Always obtain permission before testing.</li>
+                <li>Test only systems within the approved scope.</li>
+                <li>Never access or expose private information.</li>
+                <li>Do not damage or disrupt systems.</li>
+                <li>Report vulnerabilities responsibly.</li>
+            </ul>
+        </div>
+
+        <div class="next-section">
+
+            <h2>You've Completed the Introduction!</h2>
+
+            <p>
+                Let's check what you've learned. Take a short
+                quiz to test your understanding before moving
+                to the next module.
+            </p>
+
+            <a href="/quiz/introduction" class="button">
+                Continue to Quiz →
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 CyberLab | Learn • Practice • Secure
+    </footer>
+
+</body>
+</html>

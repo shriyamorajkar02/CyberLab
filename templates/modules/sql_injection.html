@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Injection | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1f;
+            color: #e5e7eb;
+        }
+
+        nav {
+            background: #101a2e;
+            padding: 20px 8%;
+            border-bottom: 1px solid #263a59;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .module-label {
+            color: #22d3ee;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .intro {
+            color: #aab7cc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #111d33;
+            border: 1px solid #263a59;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #22d3ee;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            background: #081528;
+            border-left: 4px solid #22d3ee;
+            padding: 16px;
+            margin-top: 15px;
+            color: #aab7cc;
+            line-height: 1.7;
+        }
+
+        .next-section {
+            text-align: center;
+            background: #11243a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 35px;
+        }
+
+        .next-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .next-section p {
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #06b6d4;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #22d3ee;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            border-top: 1px solid #263a59;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CyberLab</div>
+        <a href="/learn">Learning Hub</a>
+    </nav>
+
+    <div class="container">
+
+        <a href="/learn" class="back-link">← Back to Learning Hub</a>
+
+        <div class="module-label">MODULE 03 · THEORY</div>
+
+        <h1>SQL Injection</h1>
+
+        <p class="intro">
+            SQL Injection is a common web application vulnerability
+            that occurs when an application handles user input
+            unsafely while interacting with a database.
+            Let's understand how it works and how to prevent it.
+        </p>
+
+        <div class="content-box">
+            <h2>1. What is SQL Injection?</h2>
+            <p>
+                SQL Injection (SQLi) is a security vulnerability
+                that allows attackers to interfere with database
+                queries through improperly handled user input.
+                It may expose, modify or delete sensitive information.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h2>2. How Does SQL Injection Work?</h2>
+            <p>
+                Web applications often use SQL queries to retrieve
+                information from databases.
+                If user input is directly combined with a query
+                without proper protection, the application may
+                interpret that input as part of the SQL command.
+            </p>
+
+            <div class="example">
+                Example: Imagine a login page that accepts a username
+                and password. If the application does not safely
+                handle these inputs, specially crafted input could
+                interfere with the database query.
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Types of SQL Injection</h2>
+
+            <ul>
+                <li>
+                    <strong>In-band SQL Injection:</strong>
+                    The attacker uses the same communication channel
+                    to send queries and receive results.
+                </li>
+
+                <li>
+                    <strong>Blind SQL Injection:</strong>
+                    The application does not directly display database
+                    results, so an attacker infers information from
+                    the application's responses.
+                </li>
+
+                <li>
+                    <strong>Out-of-band SQL Injection:</strong>
+                    Information is retrieved through a separate
+                    communication channel.
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Risks of SQL Injection</h2>
+
+            <ul>
+                <li>Unauthorized access to sensitive information.</li>
+                <li>Exposure of usernames and passwords.</li>
+                <li>Modification or deletion of database records.</li>
+                <li>Compromise of application security.</li>
+                <li>Financial and reputational damage.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>5. Prevention Methods</h2>
+
+            <ul>
+                <li>Use prepared statements and parameterized queries.</li>
+                <li>Validate and safely handle user input.</li>
+                <li>Apply the principle of least privilege to database accounts.</li>
+                <li>Avoid displaying detailed database errors to users.</li>
+                <li>Keep application frameworks and database software updated.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>6. Common SQL Injection Testing Tools</h2>
+
+            <ul>
+                <li><strong>Burp Suite:</strong> Helps inspect and test web requests.</li>
+                <li><strong>OWASP ZAP:</strong> An open-source web application security testing tool.</li>
+                <li><strong>SQLMap:</strong> Automates SQL Injection testing in authorized environments.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>7. Ethical Considerations</h2>
+
+            <p>
+                SQL Injection testing must only be performed
+                on applications you own or have explicit permission
+                to test. CyberLab uses controlled simulations
+                for educational purposes.
+            </p>
+        </div>
+
+        <div class="next-section">
+
+            <h2>Ready to Test Your Knowledge?</h2>
+
+            <p>
+                You've learned the fundamentals of SQL Injection.
+                Now move to the guided practice lab to understand
+                how this vulnerability can be identified and prevented.
+            </p>
+
+            <a href="/labs/sql-injection" class="button">
+                Start Practice Lab →
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 CyberLab | Learn • Practice • Secure
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Employee Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #243247;
+}
+
+header {
+    background: #102b49;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #cbd9e9;
+}
+
+.container {
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid #e1e8f0;
+}
+
+h2 {
+    margin-top: 0;
+    color: #173d63;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.login-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: #087fba;
+    color: white;
+}
+
+.logout-btn {
+    background: #c24141;
+    color: white;
+}
+
+.protected-btn {
+    width: 100%;
+    margin-top: 12px;
+    background: #334e68;
+    color: white;
+}
+
+.test-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: #7c5ab5;
+    color: white;
+}
+
+.message {
+    display: none;
+    padding: 12px;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.attempt-box {
+    margin-top: 15px;
+    background: #eff6ff;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    color: #1e40af;
+}
+
+.dashboard {
+    display: none;
+}
+
+.employee-details {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 6px;
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.welcome {
+    background: #dcfce7;
+    padding: 14px;
+    border-radius: 6px;
+    color: #166534;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.protected-page {
+    display: none;
+}
+
+.notice {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TechNova Solutions</h1>
+    <p>Employee Authentication Portal</p>
+</header>
+
+<div class="container">
+
+    <!-- LOGIN PAGE -->
+
+    <div class="card" id="loginPage">
+
+        <h2>Employee Login</h2>
+
+        <p class="subtitle">
+            Sign in using your employee account credentials
+            to access the company portal.
+        </p>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <button class="login-btn" id="loginButton" onclick="login()">
+            Login
+        </button>
+
+        <div class="message" id="message"></div>
+
+        <div class="attempt-box" id="attemptBox">
+            Failed Login Attempts: 0 / 3
+        </div>
+
+        <button class="test-btn" onclick="accessProtectedPage()">
+            Try Accessing Protected Dashboard
+        </button>
+
+        <p class="notice">
+            Fictional CyberLab authentication training simulation.
+        </p>
+
+    </div>
+
+
+    <!-- EMPLOYEE DASHBOARD -->
+
+    <div class="card dashboard" id="dashboard">
+
+        <h2>Employee Dashboard</h2>
+
+        <div class="welcome">
+            Login successful! Welcome to TechNova Solutions.
+        </div>
+
+        <div class="employee-details">
+            <strong>Employee Name:</strong> Alex Morgan<br>
+            <strong>Employee ID:</strong> TN-1024<br>
+            <strong>Department:</strong> IT Security<br>
+            <strong>Account Status:</strong> Active<br>
+            <strong>Attendance:</strong> Present<br>
+            <strong>Access Level:</strong> Employee
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+        <button class="protected-btn" onclick="accessProtectedPage()">
+            Access Protected Dashboard
+        </button>
+
+    </div>
+
+
+    <!-- PROTECTED DASHBOARD -->
+
+    <div class="card protected-page" id="protectedPage">
+
+        <h2>Protected Dashboard</h2>
+
+        <div class="message" id="protectedMessage"></div>
+
+        <p class="subtitle" id="protectedDescription"></p>
+
+        <button class="login-btn" onclick="returnToLogin()">
+            Return to Login
+        </button>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    CyberLab | Web Application Security Training
+</div>
+
+
+<script>
+
+const validUsername = "employee";
+const validPassword = "123456";
+const maximumAttempts = 3;
+
+let failedAttempts = 0;
+let accountLocked = false;
+let authenticated = false;
+
+
+// LOGIN
+
+function login() {
+
+    if (accountLocked) {
+
+        showMessage(
+            "Account locked! Further login attempts are blocked.",
+            "error"
+        );
+
+        return;
+    }
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    if (!username || !password) {
+
+        showMessage(
+            "Please enter both username and password.",
+            "error"
+        );
+
+        return;
+    }
+
+    if (
+        username === validUsername &&
+        password === validPassword
+    ) {
+
+        authenticated = true;
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("protectedPage").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        return;
+    }
+
+    failedAttempts++;
+
+    document.getElementById("attemptBox").innerText =
+        "Failed Login Attempts: " +
+        failedAttempts + " / " + maximumAttempts;
+
+    if (failedAttempts >= maximumAttempts) {
+
+        // IMPORTANT: Lockout also invalidates authentication.
+
+        accountLocked = true;
+        authenticated = false;
+
+        document.getElementById("dashboard").style.display = "none";
+        document.getElementById("protectedPage").style.display = "none";
+        document.getElementById("loginPage").style.display = "block";
+
+        showMessage(
+            "ACCOUNT LOCKED! You have exceeded the maximum number of failed login attempts.",
+            "error"
+        );
+
+        document.getElementById("username").disabled = true;
+        document.getElementById("password").disabled = true;
+        document.getElementById("loginButton").disabled = true;
+
+    } else {
+
+        showMessage(
+            "Invalid username or password. Please try again.",
+            "error"
+        );
+    }
+}
+
+
+// LOGIN MESSAGE
+
+function showMessage(message, type) {
+
+    const box = document.getElementById("message");
+
+    box.className = "message " + type;
+    box.innerText = message;
+}
+
+
+// LOGOUT
+
+function logout() {
+
+    authenticated = false;
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("protectedPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
+    showMessage(
+        "You have successfully logged out. Your training session has ended.",
+        "success"
+    );
+}
+
+
+// PROTECTED DASHBOARD
+
+function accessProtectedPage() {
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("protectedPage").style.display = "block";
+
+    const message = document.getElementById("protectedMessage");
+
+    const description =
+        document.getElementById("protectedDescription");
+
+    if (authenticated && !accountLocked) {
+
+        message.className = "message success";
+
+        message.innerText =
+            "Access Granted! Your authenticated session is active.";
+
+        description.innerText =
+            "You are currently logged in. Your authenticated session allows you to access this protected dashboard.";
+
+    } else {
+
+        message.className = "message error";
+
+        message.innerText =
+            "Access Denied! You must be authenticated to access this page.";
+
+        description.innerText =
+            "Your authenticated session is not active. Please log in again to continue.";
+    }
+}
+
+
+// RETURN TO LOGIN
+
+function returnToLogin() {
+
+    document.getElementById("protectedPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+}
+
+
+// RESET TRAINING SIMULATION
+
+function resetDemo() {
+
+    failedAttempts = 0;
+    accountLocked = false;
+    authenticated = false;
+
+    document.getElementById("username").disabled = false;
+    document.getElementById("password").disabled = false;
+    document.getElementById("loginButton").disabled = false;
+
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+
+    document.getElementById("attemptBox").innerText =
+        "Failed Login Attempts: 0 / 3";
+
+    document.getElementById("message").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "block";
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("protectedPage").style.display = "none";
+}
+
+
+// ENTER KEY SUPPORT
+
+document.getElementById("password").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+            login();
+        }
+
+    }
+);
+
+
+// RESET REQUEST FROM PARENT LAB
+
+window.addEventListener("message", function(event) {
+
+    if (event.data === "resetAuthenticationDemo") {
+        resetDemo();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

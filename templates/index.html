@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLab | Learn Cybersecurity</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1f;
+            color: #e5e7eb;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #101a2e;
+            border-bottom: 1px solid #24344f;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #22d3ee;
+        }
+
+        .hero {
+            min-height: 510px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #22d3ee;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #aab7cc;
+            max-width: 700px;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #06b6d4;
+        }
+
+        .section {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section > p {
+            color: #aab7cc;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #111d33;
+            padding: 28px;
+            border: 1px solid #263a59;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            color: #22d3ee;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #aab7cc;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        #about {
+            background: #101a2e;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            border-top: 1px solid #24344f;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CyberLab</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/learn">Start Learning</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Welcome to CyberLab</h1>
+
+        <p>
+            Your interactive cybersecurity learning platform.
+            Understand cybersecurity concepts, explore real-world
+            security scenarios through guided simulations, and test
+            your knowledge through quizzes and assessments.
+        </p>
+
+        <a href="/learn" class="button">Start Learning →</a>
+    </section>
+
+    <section class="section" id="learn">
+        <h2>Learn. Practice. Secure.</h2>
+
+        <p>
+            Follow a structured learning journey designed for
+            beginners who want to understand web security.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>01. Learn</h3>
+                <p>
+                    Understand cybersecurity concepts through
+                    simple explanations and examples.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>02. Practice</h3>
+                <p>
+                    Apply your knowledge through guided,
+                    interactive cybersecurity simulations.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>03. Test</h3>
+                <p>
+                    Attempt quizzes to evaluate your
+                    understanding of each topic.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>04. Evaluate</h3>
+                <p>
+                    View your performance through scorecards,
+                    feedback and learning recommendations.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2>About CyberLab</h2>
+
+        <p>
+            CyberLab is a beginner-friendly cybersecurity
+            learning platform that combines theoretical knowledge
+            with practical simulations and assessments.
+            All exercises are performed in a controlled educational
+            environment.
+        </p>
+    </section>
+
+    <footer>
+        © 2026 CyberLab | Learn • Practice • Secure
+    </footer>
+
+</body>
+</html>

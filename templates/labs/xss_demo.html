@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova Solutions | XSS Training Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #243247;
+        }
+
+        header {
+            background: #10243e;
+            color: white;
+            padding: 25px 30px;
+            transition: background 0.3s;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        header p {
+            margin: 7px 0 0;
+            color: #b9cce2;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .notice {
+            background: #fff4d8;
+            border-left: 5px solid #e5a323;
+            padding: 14px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #12375c;
+            margin-top: 0;
+        }
+
+        .description {
+            color: #68778a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        button {
+            background: #087fba;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin-top: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #05628f;
+        }
+
+        .clear-btn {
+            background: #64748b;
+            margin-left: 8px;
+        }
+
+        .output {
+            background: #f1f7fc;
+            border: 1px solid #d5e4f1;
+            padding: 15px;
+            margin-top: 18px;
+            border-radius: 6px;
+            min-height: 45px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Hide injected broken-image icons without stopping their events */
+        .output img {
+            display: none !important;
+        }
+
+        .output-title {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .comment {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .comment strong {
+            color: #087fba;
+        }
+
+        .xss-warning {
+            background: #fff0f0;
+            color: #a51d1d;
+            border: 1px solid #e8a0a0;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="siteHeader">
+
+    <h1 id="siteTitle">TechNova Solutions</h1>
+
+    <p>Employee Support & Feedback Portal</p>
+
+</header>
+
+<div class="container">
+
+    <div class="notice">
+        <strong>Training Website:</strong>
+        This fictional website is intentionally vulnerable and is designed
+        for practicing Cross-Site Scripting (XSS) inside CyberLab.
+    </div>
+
+    <div class="xss-warning" id="xssWarning">
+        ⚠️ Website Modified by XSS! Injected JavaScript changed this website.
+    </div>
+
+    <!-- EMPLOYEE SEARCH -->
+
+    <div class="card">
+
+        <h2>Employee Search</h2>
+
+        <p class="description">
+            Search for an employee using their name.
+            Your submitted search term will appear in the results area.
+        </p>
+
+        <form id="searchForm">
+
+            <label for="searchInput">Employee Name</label>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Enter employee name"
+            >
+
+            <button type="submit">Search Employee</button>
+
+        </form>
+
+        <div class="output">
+
+            <div class="output-title">SEARCH RESULTS</div>
+
+            <div id="searchResults">
+                Search results will appear here.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EMPLOYEE FEEDBACK -->
+
+    <div class="card">
+
+        <h2>Employee Feedback Board</h2>
+
+        <p class="description">
+            Employees can submit feedback and view previously submitted comments.
+        </p>
+
+        <form id="feedbackForm">
+
+            <label for="employeeName">Employee Name</label>
+
+            <input
+                type="text"
+                id="employeeName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="feedbackMessage">Feedback Message</label>
+
+            <textarea
+                id="feedbackMessage"
+                placeholder="Write your feedback here..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Feedback</button>
+
+            <button
+                type="button"
+                class="clear-btn"
+                onclick="clearFeedback()"
+            >
+                Clear Feedback
+            </button>
+
+        </form>
+
+        <div class="output">
+
+            <div class="output-title">EMPLOYEE FEEDBACK</div>
+
+            <div id="feedbackList">
+                No feedback submitted yet.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    CyberLab | TechNova Solutions Training Simulation
+</footer>
+
+<script>
+
+    // SHOW VISIBLE WEBSITE MODIFICATION
+
+    function showWebsiteModification() {
+
+        document.getElementById("siteTitle").textContent =
+            "⚠️ Website Modified by XSS";
+
+        document.getElementById("siteHeader").style.background =
+            "#9b2226";
+
+        document.getElementById("xssWarning").style.display =
+            "block";
+
+    }
+
+
+    // DOM-BASED XSS DEMONSTRATION
+
+    document.getElementById("searchForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const searchValue =
+            document.getElementById("searchInput").value;
+
+        document.getElementById("searchResults").innerHTML =
+            "Showing search results for: " + searchValue;
+
+    });
+
+
+    // STORED XSS DEMONSTRATION
+
+    function displayFeedback() {
+
+        const feedbackList =
+            document.getElementById("feedbackList");
+
+        const savedFeedback = JSON.parse(
+            localStorage.getItem("technova_feedback") || "[]"
+        );
+
+        if (savedFeedback.length === 0) {
+
+            feedbackList.innerHTML = "No feedback submitted yet.";
+
+            return;
+
+        }
+
+        feedbackList.innerHTML = "";
+
+        savedFeedback.forEach(function(item) {
+
+            feedbackList.innerHTML += `
+                <div class="comment">
+                    <strong>${item.name}</strong>
+                    <p>${item.message}</p>
+                </div>
+            `;
+
+        });
+
+    }
+
+
+    // SAVE EMPLOYEE FEEDBACK
+
+    document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("employeeName").value;
+
+        const message =
+            document.getElementById("feedbackMessage").value;
+
+        const savedFeedback = JSON.parse(
+            localStorage.getItem("technova_feedback") || "[]"
+        );
+
+        savedFeedback.push({
+            name: name,
+            message: message
+        });
+
+        localStorage.setItem(
+            "technova_feedback",
+            JSON.stringify(savedFeedback)
+        );
+
+        document.getElementById("feedbackForm").reset();
+
+        displayFeedback();
+
+    });
+
+
+    // CLEAR FEEDBACK
+
+    function clearFeedback() {
+
+        localStorage.removeItem("technova_feedback");
+
+        displayFeedback();
+
+    }
+
+
+    // LOAD SAVED FEEDBACK
+
+    displayFeedback();
+
+</script>
+
+</body>
+</html>

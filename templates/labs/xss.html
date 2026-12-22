@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSS Practice Lab | CyberLab</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1424;
+            color: #e5edf8;
+        }
+
+        .header {
+            background: #101f35;
+            padding: 18px 25px;
+            border-bottom: 1px solid #263b57;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 22px;
+            color: #35c6e8;
+        }
+
+        .header p {
+            margin: 6px 0 0;
+            font-size: 13px;
+            color: #9eb1ca;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            padding: 18px;
+            align-items: start;
+        }
+
+        .website-panel,
+        .instruction-panel {
+            background: #142238;
+            border: 1px solid #293e5a;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .website-panel {
+            position: sticky;
+            top: 15px;
+            height: calc(100vh - 30px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-heading {
+            padding: 14px 17px;
+            background: #1b304c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .panel-heading h2 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .panel-buttons {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .reset-btn,
+        .reload-btn {
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background: #b45353;
+        }
+
+        .reload-btn {
+            background: #087fba;
+        }
+
+        iframe {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: none;
+            background: white;
+        }
+
+        .instruction-panel {
+            padding: 22px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: #a9bad0;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #293e5a;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #22c5e8;
+            transition: width 0.3s;
+        }
+
+        .mission {
+            display: none;
+        }
+
+        .mission.active {
+            display: block;
+        }
+
+        .mission-number {
+            color: #35c6e8;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .mission h2 {
+            font-size: 23px;
+            margin: 9px 0;
+        }
+
+        .description {
+            color: #b0bfd2;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .theory-box {
+            background: #102d40;
+            border-left: 4px solid #22c5e8;
+            padding: 15px;
+            margin: 17px 0;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .theory-box h3 {
+            margin: 0 0 9px;
+            color: #55d5ef;
+            font-size: 16px;
+        }
+
+        .theory-box ul {
+            padding-left: 20px;
+        }
+
+        .theory-box li {
+            margin-bottom: 6px;
+        }
+
+        .code-example {
+            background: #091321;
+            padding: 12px;
+            border-radius: 5px;
+            color: #f5c76b;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            margin-top: 10px;
+        }
+
+        .task-box {
+            background: #1b304c;
+            border-left: 4px solid #22c5e8;
+            padding: 14px;
+            margin: 18px 0;
+            border-radius: 5px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .step {
+            margin: 13px 0;
+            padding: 13px;
+            background: #192b43;
+            border: 1px solid #2a405e;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .step strong {
+            color: #55d5ef;
+        }
+
+        .payload-box {
+            background: #091321;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+            color: #f5c76b;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+        }
+
+        button {
+            border: none;
+            border-radius: 5px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .copy-btn {
+            background: #087fba;
+            color: white;
+        }
+
+        .hint-btn {
+            background: #7c5ab5;
+            color: white;
+        }
+
+        .check-btn {
+            background: #079b78;
+            color: white;
+            width: 100%;
+        }
+
+        .answer-btn {
+            background: #d18b26;
+            color: white;
+            width: 100%;
+            display: none;
+        }
+
+        .next-btn {
+            background: #087fba;
+            color: white;
+            width: 100%;
+            display: none;
+        }
+
+        .hint-box,
+        .answer-box,
+        .feedback {
+            display: none;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .hint-box {
+            background: #30264a;
+            color: #dfd0ff;
+        }
+
+        .answer-box {
+            background: #49351b;
+            color: #ffe1a8;
+        }
+
+        .feedback {
+            background: #183d36;
+            color: #a5f3d5;
+        }
+
+        .question {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #30445f;
+        }
+
+        .question label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .question input {
+            width: 100%;
+            padding: 12px;
+            background: #091321;
+            color: white;
+            border: 1px solid #405675;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .attempt-text {
+            color: #a9bad0;
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .completion {
+            display: none;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .completion h2 {
+            color: #45d6a0;
+            font-size: 26px;
+        }
+
+        .completion p {
+            color: #bdcbe0;
+            line-height: 1.7;
+        }
+
+        .completion a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #087fba;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media(max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .website-panel {
+                position: relative;
+                top: 0;
+                height: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>CyberLab | XSS Practice Lab</h1>
+    <p>Hands-on Web Application Security Training</p>
+</div>
+
+<div class="layout">
+
+    <!-- LEFT: DEMO WEBSITE -->
+
+    <div class="website-panel">
+
+        <div class="panel-heading">
+
+            <h2>TechNova Solutions — Demo Website</h2>
+
+            <div class="panel-buttons">
+
+                <button class="reload-btn" id="reloadButton" onclick="reloadWebsite()">
+                    Reload Demo
+                </button>
+
+                <button class="reset-btn" id="resetButton" onclick="resetWebsite()">
+                    Reset Website View
+                </button>
+
+            </div>
+
+        </div>
+
+        <iframe id="demoFrame" src="/xss-demo"></iframe>
+
+    </div>
+
+
+    <!-- RIGHT: INSTRUCTIONS -->
+
+    <div class="instruction-panel">
+
+        <div id="labContent">
+
+            <div class="progress-text">
+                <span>Mission Progress</span>
+                <span id="progressCount">0 / 3 Completed</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+
+            <!-- MISSION 1 -->
+
+            <div class="mission active" id="mission1">
+
+                <div class="mission-number">MISSION 01</div>
+
+                <h2>DOM-Based XSS</h2>
+
+                <p class="description">
+                    In this mission, you will understand how unsafe
+                    JavaScript handling of user input can modify a webpage.
+                </p>
+
+                <div class="theory-box">
+
+                    <h3>📘 Understand DOM-Based XSS</h3>
+
+                    <strong>What is XSS?</strong>
+
+                    <p>
+                        Cross-Site Scripting (XSS) is a web security
+                        vulnerability in which an application allows
+                        untrusted input to be interpreted as executable
+                        browser content.
+                    </p>
+
+                    <strong>What is DOM-Based XSS?</strong>
+
+                    <p>
+                        DOM-Based XSS occurs when JavaScript takes
+                        untrusted input and inserts it into the webpage
+                        in an unsafe way.
+                    </p>
+
+                    <p>
+                        DOM stands for Document Object Model. It represents
+                        the structure of a webpage and allows JavaScript
+                        to change its elements.
+                    </p>
+
+                    <strong>How does it happen?</strong>
+
+                    <ul>
+                        <li>A user enters input into a webpage.</li>
+                        <li>JavaScript reads that input.</li>
+                        <li>The application inserts it into the webpage unsafely.</li>
+                        <li>The browser interprets the inserted content.</li>
+                    </ul>
+
+                    <strong>Important concept:</strong>
+
+                    <p>
+                        The demo uses the JavaScript property
+                        <strong>innerHTML</strong> to insert the search
+                        input into the results area.
+                    </p>
+
+                    <div class="code-example">
+                        searchResults.innerHTML = userInput;
+                    </div>
+
+                    <p>
+                        This is dangerous when user input is not trusted
+                        or safely handled.
+                    </p>
+
+                </div>
+
+                <div class="task-box">
+                    <strong>Your Task:</strong><br>
+                    Use the supplied training payload in Employee Search
+                    and observe how the TechNova website changes.
+                </div>
+
+                <div class="step">
+                    <strong>Step 1:</strong><br>
+                    Find the Employee Search section on the left website.
+                </div>
+
+                <div class="step">
+                    <strong>Step 2:</strong><br>
+                    Copy this training payload:
+
+                    <div class="payload-box" id="payload1">
+                        &lt;img src=x style=display:none onerror=showWebsiteModification()&gt;
+                    </div>
+
+                    <button class="copy-btn" onclick="copyPayload('payload1')">
+                        Copy Payload
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 3:</strong><br>
+                    Paste the payload into the Employee Name field
+                    and click <strong>Search Employee</strong>.
+                </div>
+
+                <div class="step">
+                    <strong>Step 4 — Observe the impact:</strong><br>
+
+                    You should now see:
+
+                    <ul>
+                        <li>The original TechNova heading replaced.</li>
+                        <li>A red website header.</li>
+                        <li>A warning saying Website Modified by XSS.</li>
+                    </ul>
+
+                    <strong>What happened?</strong><br>
+
+                    The browser attempted to load the image. Because
+                    the image source is invalid, its error handler ran
+                    the demonstration JavaScript function.
+
+                    That function modified the website's appearance.
+                </div>
+
+                <div class="step">
+                    <strong>Security Impact:</strong><br>
+
+                    DOM-Based XSS can allow an attacker to manipulate
+                    webpage content and potentially perform actions
+                    within a victim's browser, depending on the
+                    application's security controls.
+                </div>
+
+                <button class="hint-btn" onclick="showHint(1)">
+                    Show Hint
+                </button>
+
+                <div class="hint-box" id="hint1">
+                    Enter the payload in Employee Name, not in the
+                    feedback section. The website should visibly change.
+                </div>
+
+                <div class="question">
+
+                    <label>
+                        <strong>Challenge Question:</strong><br>
+                        What type of XSS occurs when client-side
+                        JavaScript unsafely inserts user input into
+                        the webpage?
+                    </label>
+
+                    <input type="text" id="answer1"
+                           placeholder="Enter your answer">
+
+                    <div class="attempt-text" id="attempt1">
+                        Incorrect attempts: 0 / 2
+                    </div>
+
+                    <button class="check-btn" onclick="checkAnswer(1)">
+                        Submit Answer
+                    </button>
+
+                    <button class="answer-btn" id="reveal1"
+                            onclick="showAnswer(1)">
+                        Show Answer
+                    </button>
+
+                    <div class="answer-box" id="answerBox1">
+                        Answer: DOM-Based XSS.<br>
+                        It happens when client-side JavaScript
+                        processes untrusted input unsafely.
+                    </div>
+
+                    <div class="feedback" id="feedback1"></div>
+
+                    <button class="next-btn" id="next1"
+                            onclick="nextMission(2)">
+                        Next Mission →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISSION 2 -->
+
+            <div class="mission" id="mission2">
+
+                <div class="mission-number">MISSION 02</div>
+
+                <h2>Stored XSS</h2>
+
+                <p class="description">
+                    In this mission, you will see how malicious content
+                    can remain saved and execute again when displayed.
+                </p>
+
+                <div class="theory-box">
+
+                    <h3>📘 Understand Stored XSS</h3>
+
+                    <strong>What is Stored XSS?</strong>
+
+                    <p>
+                        Stored XSS occurs when an application saves
+                        malicious input and later displays it to users
+                        without properly handling or sanitizing it.
+                    </p>
+
+                    <strong>How does it happen?</strong>
+
+                    <ul>
+                        <li>An attacker submits malicious content.</li>
+                        <li>The application saves that content.</li>
+                        <li>Another page displays the saved content.</li>
+                        <li>The browser interprets the content unsafely.</li>
+                    </ul>
+
+                    <strong>Example:</strong>
+
+                    <p>
+                        Imagine an employee feedback website. An employee
+                        submits a comment containing unsafe HTML.
+                        If the application saves and later displays
+                        that comment without proper protection,
+                        the browser may execute the injected code.
+                    </p>
+
+                    <strong>DOM-Based vs Stored XSS:</strong>
+
+                    <ul>
+                        <li>
+                            <strong>DOM-Based:</strong> Unsafe client-side
+                            JavaScript handling causes the vulnerability.
+                        </li>
+                        <li>
+                            <strong>Stored:</strong> Malicious content is
+                            saved and executed when displayed later.
+                        </li>
+                    </ul>
+
+                    <strong>Important for this lab:</strong>
+
+                    <p>
+                        This simulation uses browser localStorage to
+                        demonstrate persistence. It is not a shared
+                        server database, but it helps you understand
+                        how saved malicious content can execute again.
+                    </p>
+
+                </div>
+
+                <div class="task-box">
+                    <strong>Your Task:</strong><br>
+                    Submit a feedback message containing the training
+                    payload. Reload the demo and observe whether the
+                    website modification happens again.
+                </div>
+
+                <div class="step">
+                    <strong>Step 1:</strong><br>
+                    Find the Employee Feedback Board on the left website.
+                </div>
+
+                <div class="step">
+                    <strong>Step 2:</strong><br>
+                    Enter this employee name:
+
+                    <div class="payload-box">Alex</div>
+                </div>
+
+                <div class="step">
+                    <strong>Step 3:</strong><br>
+                    Copy this payload into the Feedback Message field:
+
+                    <div class="payload-box" id="payload2">
+                        &lt;img src=x style=display:none onerror=showWebsiteModification()&gt;
+                    </div>
+
+                    <button class="copy-btn" onclick="copyPayload('payload2')">
+                        Copy Payload
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 4:</strong><br>
+                    Click <strong>Submit Feedback</strong>.
+
+                    <br><br>
+
+                    Observe the red header and the
+                    Website Modified by XSS warning.
+                </div>
+
+                <div class="step">
+                    <strong>Step 5:</strong><br>
+                    Now click <strong>Reload Demo</strong> above
+                    the website.
+
+                    <br><br>
+
+                    The website reloads and retrieves the saved feedback.
+                    The modification should happen again.
+                </div>
+
+                <div class="step">
+                    <strong>Step 6:</strong><br>
+                    Now click <strong>Reset Website View</strong>.
+
+                    <br><br>
+
+                    The saved demonstration feedback will be removed,
+                    and the website will return to its original state.
+                </div>
+
+                <div class="step">
+                    <strong>What happened?</strong><br>
+
+                    The feedback was saved in browser localStorage.
+                    When the website loaded again, it retrieved the
+                    saved feedback and displayed it using innerHTML.
+
+                    The browser interpreted the injected content,
+                    causing the demonstration JavaScript to execute again.
+                </div>
+
+                <div class="step">
+                    <strong>Security Impact:</strong><br>
+
+                    In a real application, stored XSS can affect
+                    multiple users who view the saved malicious content.
+                    It can be particularly dangerous because the
+                    malicious input may remain stored until removed.
+                </div>
+
+                <button class="hint-btn" onclick="showHint(2)">
+                    Show Hint
+                </button>
+
+                <div class="hint-box" id="hint2">
+                    Stored XSS involves input that is saved and
+                    displayed later. Submit the feedback first,
+                    then click Reload Demo.
+                </div>
+
+                <div class="question">
+
+                    <label>
+                        <strong>Challenge Question:</strong><br>
+                        What type of XSS occurs when malicious input
+                        is saved and executed when displayed later?
+                    </label>
+
+                    <input type="text" id="answer2"
+                           placeholder="Enter your answer">
+
+                    <div class="attempt-text" id="attempt2">
+                        Incorrect attempts: 0 / 2
+                    </div>
+
+                    <button class="check-btn" onclick="checkAnswer(2)">
+                        Submit Answer
+                    </button>
+
+                    <button class="answer-btn" id="reveal2"
+                            onclick="showAnswer(2)">
+                        Show Answer
+                    </button>
+
+                    <div class="answer-box" id="answerBox2">
+                        Answer: Stored XSS.<br>
+                        The input is saved and executed again
+                        when the stored feedback is displayed.
+                    </div>
+
+                    <div class="feedback" id="feedback2"></div>
+
+                    <button class="next-btn" id="next2"
+                            onclick="nextMission(3)">
+                        Next Mission →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISSION 3 -->
+
+            <div class="mission" id="mission3">
+
+                <div class="mission-number">MISSION 03</div>
+
+                <h2>Identify the Vulnerability</h2>
+
+                <p class="description">
+                    You have now practised two XSS demonstrations.
+                    In this mission, you will identify the JavaScript
+                    coding mistake that makes unsafe HTML insertion possible.
+                </p>
+
+                <div class="theory-box">
+
+                    <h3>📘 Understand innerHTML</h3>
+
+                    <strong>What is innerHTML?</strong>
+
+                    <p>
+                        innerHTML is a JavaScript property used to
+                        read or change the HTML content inside an element.
+                    </p>
+
+                    <strong>Example:</strong>
+
+                    <div class="code-example">
+                        document.getElementById("result").innerHTML = userInput;
+                    </div>
+
+                    <p>
+                        This tells the browser to interpret the assigned
+                        content as HTML.
+                    </p>
+
+                    <strong>Why can this be dangerous?</strong>
+
+                    <p>
+                        If untrusted user input is inserted using
+                        innerHTML, the browser may interpret unsafe
+                        HTML and event-handler content.
+                    </p>
+
+                    <strong>Safer alternative: textContent</strong>
+
+                    <div class="code-example">
+                        document.getElementById("result").textContent = userInput;
+                    </div>
+
+                    <p>
+                        textContent treats the input as plain text
+                        instead of interpreting it as HTML.
+                    </p>
+
+                    <strong>Other security precautions:</strong>
+
+                    <ul>
+                        <li>Sanitize HTML if HTML input is genuinely required.</li>
+                        <li>Validate and safely handle untrusted input.</li>
+                        <li>Use a suitable Content Security Policy.</li>
+                        <li>Avoid inserting untrusted data into unsafe HTML contexts.</li>
+                    </ul>
+
+                </div>
+
+                <div class="task-box">
+                    <strong>Your Task:</strong><br>
+                    Identify the JavaScript property used unsafely
+                    in the search and feedback demonstrations.
+                </div>
+
+                <div class="step">
+                    <strong>Step 1:</strong><br>
+                    Think about how the search result displayed
+                    your injected payload in Mission 1.
+                </div>
+
+                <div class="step">
+                    <strong>Step 2:</strong><br>
+                    Think about how the feedback board displayed
+                    your saved payload in Mission 2.
+                </div>
+
+                <div class="step">
+                    <strong>Step 3:</strong><br>
+                    Both features use a JavaScript property that
+                    interprets assigned content as HTML instead
+                    of treating it as plain text.
+                </div>
+
+                <div class="step">
+                    <strong>Step 4:</strong><br>
+                    Identify the property.
+
+                    <br><br>
+
+                    Remember:
+
+                    <ul>
+                        <li>innerHTML interprets content as HTML.</li>
+                        <li>textContent treats content as plain text.</li>
+                    </ul>
+                </div>
+
+                <button class="hint-btn" onclick="showHint(3)">
+                    Show Hint
+                </button>
+
+                <div class="hint-box" id="hint3">
+                    The property name contains the word HTML.
+                    It is commonly used to insert HTML inside an element.
+                </div>
+
+                <div class="question">
+
+                    <label>
+                        <strong>Challenge Question:</strong><br>
+                        Which JavaScript property is used unsafely
+                        in this demo to insert user input as HTML?
+                    </label>
+
+                    <input type="text" id="answer3"
+                           placeholder="Enter the property name">
+
+                    <div class="attempt-text" id="attempt3">
+                        Incorrect attempts: 0 / 2
+                    </div>
+
+                    <button class="check-btn" onclick="checkAnswer(3)">
+                        Submit Answer
+                    </button>
+
+                    <button class="answer-btn" id="reveal3"
+                            onclick="showAnswer(3)">
+                        Show Answer
+                    </button>
+
+                    <div class="answer-box" id="answerBox3">
+                        Answer: innerHTML.<br>
+                        It parses assigned content as HTML.
+                        Using it with untrusted user input can create
+                        cross-site scripting vulnerabilities.
+                    </div>
+
+                    <div class="feedback" id="feedback3"></div>
+
+                    <button class="next-btn" id="next3"
+                            onclick="finishLab()">
+                        Complete XSS Lab →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETION SCREEN -->
+
+        <div class="completion" id="completion">
+
+            <h2>🎉 XSS Lab Completed!</h2>
+
+            <p>
+                You have successfully completed all three XSS missions.
+            </p>
+
+            <p>
+                You practised DOM-Based XSS, Stored XSS and identified
+                an unsafe JavaScript HTML insertion property.
+            </p>
+
+            <h3 style="color:#45d6a0;">
+                Missions Completed: 3 / 3
+            </h3>
+
+            <a href="/learn/authentication">
+                Continue to Authentication →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const completedMissions = new Set();
+
+    const attempts = {
+        1: 0,
+        2: 0,
+        3: 0
+    };
+
+    const answers = {
+        1: ["dom-based xss", "dom based xss", "dom xss"],
+        2: ["stored xss", "stored"],
+        3: ["innerhtml"]
+    };
+
+
+    // COPY PAYLOAD
+
+    function copyPayload(id) {
+
+        const payload = document.getElementById(id).innerText;
+
+        navigator.clipboard.writeText(payload).then(function() {
+
+            alert("Payload copied successfully!");
+
+        }).catch(function() {
+
+            const temporary = document.createElement("textarea");
+
+            temporary.value = payload;
+
+            document.body.appendChild(temporary);
+
+            temporary.select();
+
+            document.execCommand("copy");
+
+            temporary.remove();
+
+            alert("Payload copied successfully!");
+
+        });
+
+    }
+
+
+    // SHOW HINT
+
+    function showHint(number) {
+
+        document.getElementById("hint" + number).style.display = "block";
+
+    }
+
+
+    // CHECK ANSWER
+
+    function checkAnswer(number) {
+
+        const input = document.getElementById("answer" + number);
+
+        const feedback = document.getElementById("feedback" + number);
+
+        const userAnswer = input.value.trim().toLowerCase();
+
+        if (completedMissions.has(number)) return;
+
+        if (!userAnswer) {
+
+            feedback.style.display = "block";
+
+            feedback.innerText = "Please enter an answer first.";
+
+            return;
+
+        }
+
+        if (answers[number].includes(userAnswer)) {
+
+            completedMissions.add(number);
+
+            feedback.style.display = "block";
+
+            feedback.innerText =
+                "Correct! Mission completed successfully.";
+
+            feedback.style.background = "#183d36";
+
+            feedback.style.color = "#a5f3d5";
+
+            input.disabled = true;
+
+            document.getElementById("next" + number).style.display = "block";
+
+            document.querySelector(
+                "#mission" + number + " .check-btn"
+            ).disabled = true;
+
+            updateProgress();
+
+        } else {
+
+            attempts[number]++;
+
+            document.getElementById("attempt" + number).innerText =
+                "Incorrect attempts: " + attempts[number] + " / 2";
+
+            feedback.style.display = "block";
+
+            feedback.style.background = "#4b252d";
+
+            feedback.style.color = "#ffc4cc";
+
+            feedback.innerText = "Incorrect answer. Try again!";
+
+            if (attempts[number] >= 2) {
+
+                document.getElementById("reveal" + number).style.display =
+                    "block";
+
+            }
+
+        }
+
+    }
+
+
+    // REVEAL ANSWER
+
+    function showAnswer(number) {
+
+        document.getElementById("answerBox" + number).style.display = "block";
+
+    }
+
+
+    // SHOW ONLY THE BUTTONS NEEDED FOR THE CURRENT MISSION
+
+    function updatePanelButtons(number) {
+
+        const reloadButton = document.getElementById("reloadButton");
+
+        const resetButton = document.getElementById("resetButton");
+
+        // Mission 1: DOM-Based XSS — reset only.
+        // Mission 2: Stored XSS — reload and reset.
+        // Mission 3: innerHTML — reset only.
+
+        reloadButton.style.display = number === 2 ? "inline-block" : "none";
+
+        resetButton.style.display = "inline-block";
+
+    }
+
+
+    // MOVE TO NEXT MISSION
+
+    function nextMission(number) {
+
+        document.querySelectorAll(".mission").forEach(function(mission) {
+
+            mission.classList.remove("active");
+
+        });
+
+        document.getElementById("mission" + number).classList.add("active");
+
+        updatePanelButtons(number);
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // UPDATE PROGRESS
+
+    function updateProgress() {
+
+        const count = completedMissions.size;
+
+        document.getElementById("progressCount").innerText =
+            count + " / 3 Completed";
+
+        document.getElementById("progressFill").style.width =
+            (count / 3 * 100) + "%";
+
+    }
+
+
+    // COMPLETE LAB
+
+    function finishLab() {
+
+        if (completedMissions.size !== 3) return;
+
+        document.getElementById("labContent").style.display = "none";
+
+        document.getElementById("completion").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // RELOAD WEBSITE WITHOUT DELETING SAVED FEEDBACK
+
+    function reloadWebsite() {
+
+        const frame = document.getElementById("demoFrame");
+
+        frame.src = "/xss-demo?reload=" + Date.now();
+
+    }
+
+
+    // RESET WEBSITE AND REMOVE SAVED DEMONSTRATION FEEDBACK
+
+    function resetWebsite() {
+
+        try {
+
+            const frame = document.getElementById("demoFrame");
+
+            frame.contentWindow.localStorage.removeItem(
+                "technova_feedback"
+            );
+
+            frame.src = "/xss-demo?reset=" + Date.now();
+
+        } catch (error) {
+
+            alert(
+                "Could not reset the demo website. Please reload the page and try again."
+            );
+
+        }
+
+    }
+
+
+    // MISSION 1 IS DISPLAYED FIRST WHEN THE LAB OPENS
+
+    updatePanelButtons(1);
+
+</script>
+
+</body>
+</html>

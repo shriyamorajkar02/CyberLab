@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authentication Practice Lab | CyberLab</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1424;
+    color: #e5edf8;
+}
+
+.header {
+    background: #101f35;
+    padding: 18px 25px;
+    border-bottom: 1px solid #263b57;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: #35c6e8;
+}
+
+.header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #9eb1ca;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 18px;
+    align-items: start;
+}
+
+.website-panel,
+.instruction-panel {
+    background: #142238;
+    border: 1px solid #293e5a;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.website-panel {
+    position: sticky;
+    top: 15px;
+    height: calc(100vh - 30px);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-heading {
+    padding: 15px;
+    background: #1b304c;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 15px;
+}
+
+iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+    background: white;
+}
+
+.instruction-panel {
+    padding: 22px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    color: #a9bad0;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #293e5a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #22c5e8;
+    transition: width 0.3s;
+}
+
+.mission { display: none; }
+.mission.active { display: block; }
+
+.mission-number {
+    color: #35c6e8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.mission h2 {
+    font-size: 23px;
+    margin: 9px 0;
+}
+
+.description {
+    color: #b0bfd2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.theory-box {
+    background: #102d40;
+    border-left: 4px solid #22c5e8;
+    padding: 15px;
+    margin: 17px 0;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.theory-box h3 {
+    margin: 0 0 9px;
+    color: #55d5ef;
+    font-size: 16px;
+}
+
+.theory-box ul { padding-left: 20px; }
+.theory-box li { margin-bottom: 6px; }
+
+.task-box {
+    background: #1b304c;
+    border-left: 4px solid #22c5e8;
+    padding: 14px;
+    margin: 18px 0;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.step {
+    margin: 13px 0;
+    padding: 13px;
+    background: #192b43;
+    border: 1px solid #2a405e;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.step strong { color: #55d5ef; }
+
+.payload-box {
+    background: #091321;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+    color: #f5c76b;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.copy-btn {
+    background: #087fba;
+    color: white;
+}
+
+.hint-btn {
+    background: #7c5ab5;
+    color: white;
+}
+
+.check-btn {
+    background: #079b78;
+    color: white;
+    width: 100%;
+}
+
+.answer-btn {
+    background: #d18b26;
+    color: white;
+    width: 100%;
+    display: none;
+}
+
+.next-btn {
+    background: #087fba;
+    color: white;
+    width: 100%;
+    display: none;
+}
+
+.hint-box,
+.answer-box,
+.feedback {
+    display: none;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hint-box {
+    background: #30264a;
+    color: #dfd0ff;
+}
+
+.answer-box {
+    background: #49351b;
+    color: #ffe1a8;
+}
+
+.feedback {
+    background: #183d36;
+    color: #a5f3d5;
+}
+
+.question {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #30445f;
+}
+
+.question label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.question input {
+    width: 100%;
+    padding: 12px;
+    background: #091321;
+    color: white;
+    border: 1px solid #405675;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.attempt-text {
+    color: #a9bad0;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.completion {
+    display: none;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.completion h2 {
+    color: #45d6a0;
+    font-size: 26px;
+}
+
+.completion p {
+    color: #bdcbe0;
+    line-height: 1.7;
+}
+
+.completion a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #087fba;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+@media(max-width: 850px) {
+    .layout { grid-template-columns: 1fr; }
+
+    .website-panel {
+        position: relative;
+        top: 0;
+        height: 550px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>CyberLab | Authentication Practice Lab</h1>
+    <p>Hands-on Web Application Security Training</p>
+</div>
+
+<div class="layout">
+
+    <!-- LEFT WEBSITE -->
+
+    <div class="website-panel">
+
+        <div class="panel-heading">
+            <h2>TechNova Solutions — Employee Portal</h2>
+        </div>
+
+        <iframe id="demoFrame" src="/auth-demo"></iframe>
+
+    </div>
+
+
+    <!-- RIGHT INSTRUCTIONS -->
+
+    <div class="instruction-panel">
+
+        <div id="labContent">
+
+            <div class="progress-text">
+                <span>Mission Progress</span>
+                <span id="progressCount">0 / 3 Completed</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+
+            <!-- MISSION 1 -->
+
+            <div class="mission active" id="mission1">
+
+                <div class="mission-number">MISSION 01</div>
+                <h2>Weak Passwords</h2>
+
+                <p class="description">
+                    Discover why weak and easily guessable passwords
+                    create security risks for user accounts.
+                </p>
+
+                <div class="theory-box">
+
+                    <h3>📘 Understand Weak Passwords</h3>
+
+                    <strong>What is Authentication?</strong>
+
+                    <p>
+                        Authentication is the process of verifying
+                        a user's identity before allowing access
+                        to a system.
+                    </p>
+
+                    <strong>What is a weak password?</strong>
+
+                    <p>
+                        A weak password is easy to guess or predict.
+                        Examples include 123456, password and admin123.
+                    </p>
+
+                    <strong>Why are weak passwords dangerous?</strong>
+
+                    <ul>
+                        <li>They are easy to guess.</li>
+                        <li>They may appear in common password lists.</li>
+                        <li>They increase the risk of account compromise.</li>
+                        <li>Reusing passwords can expose multiple accounts.</li>
+                    </ul>
+
+                    <strong>How can we improve password security?</strong>
+
+                    <ul>
+                        <li>Use long and unique passwords.</li>
+                        <li>Avoid predictable patterns.</li>
+                        <li>Use a password manager.</li>
+                        <li>Enable Multi-Factor Authentication.</li>
+                    </ul>
+
+                </div>
+
+                <div class="task-box">
+                    <strong>Your Task:</strong><br>
+                    Log in to the fictional TechNova employee portal
+                    using the weak training credentials.
+                </div>
+
+                <div class="step">
+                    <strong>Step 1:</strong><br>
+                    Locate the Employee Login form on the left.
+                </div>
+
+                <div class="step">
+                    <strong>Step 2:</strong><br>
+                    Enter this username:
+
+                    <div class="payload-box" id="username1">employee</div>
+
+                    <button class="copy-btn" onclick="copyValue('username1')">
+                        Copy Username
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 3:</strong><br>
+                    Enter this weak password:
+
+                    <div class="payload-box" id="password1">123456</div>
+
+                    <button class="copy-btn" onclick="copyValue('password1')">
+                        Copy Password
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 4:</strong><br>
+                    Click Login. You should reach the Employee Dashboard.
+                </div>
+
+                <div class="step">
+                    <strong>Step 5:</strong><br>
+                    Observe that a very simple password was sufficient
+                    to access the employee account.
+                </div>
+
+                <div class="step">
+                    <strong>Security Recommendation:</strong><br>
+                    Use strong, unique passwords and enable MFA.
+                </div>
+
+                <button class="hint-btn" onclick="showHint(1)">
+                    Show Hint
+                </button>
+
+                <div class="hint-box" id="hint1">
+                    Enter employee as the username and 123456 as the password.
+                </div>
+
+                <div class="question">
+
+                    <label>
+                        <strong>Challenge Question:</strong><br>
+                        What type of password is easy to guess
+                        and creates a security risk?
+                    </label>
+
+                    <input type="text" id="answer1" placeholder="Enter your answer">
+
+                    <div class="attempt-text" id="attempt1">
+                        Incorrect attempts: 0 / 2
+                    </div>
+
+                    <button class="check-btn" onclick="checkAnswer(1)">
+                        Submit Answer
+                    </button>
+
+                    <button class="answer-btn" id="reveal1" onclick="showAnswer(1)">
+                        Show Answer
+                    </button>
+
+                    <div class="answer-box" id="answerBox1">
+                        Answer: Weak Password.
+                    </div>
+
+                    <div class="feedback" id="feedback1"></div>
+
+                    <button class="next-btn" id="next1" onclick="nextMission(2)">
+                        Next Mission →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISSION 2 -->
+
+            <div class="mission" id="mission2">
+
+                <div class="mission-number">MISSION 02</div>
+                <h2>Brute-Force Protection</h2>
+
+                <p class="description">
+                    Observe how repeated incorrect login attempts
+                    can trigger account lockout protection.
+                </p>
+
+                <div class="theory-box">
+
+                    <h3>📘 Understand Brute-Force Attacks</h3>
+
+                    <strong>What is a brute-force attack?</strong>
+
+                    <p>
+                        A brute-force attack attempts to gain access
+                        by trying different password combinations.
+                    </p>
+
+                    <strong>How does it work?</strong>
+
+                    <ul>
+                        <li>An attacker opens a login page.</li>
+                        <li>Different passwords are repeatedly submitted.</li>
+                        <li>A correct password may eventually be guessed.</li>
+                    </ul>
+
+                    <strong>What is account lockout?</strong>
+
+                    <p>
+                        Account lockout temporarily prevents additional
+                        login attempts after a specified number of failures.
+                    </p>
+
+                    <strong>Other protection methods:</strong>
+
+                    <ul>
+                        <li>Rate limiting.</li>
+                        <li>Multi-Factor Authentication.</li>
+                        <li>Monitoring suspicious login attempts.</li>
+                        <li>Temporary account lockout.</li>
+                    </ul>
+
+                </div>
+
+                <div class="task-box">
+                    <strong>Your Task:</strong><br>
+                    Intentionally enter the wrong password three times
+                    and observe how the website responds.
+                </div>
+
+                <div class="step">
+                    <strong>Step 1:</strong><br>
+                    If you are logged in from Mission 1, click Logout.
+                </div>
+
+                <div class="step">
+                    <strong>Step 2:</strong><br>
+                    Enter the username:
+
+                    <div class="payload-box" id="username2">employee</div>
+
+                    <button class="copy-btn" onclick="copyValue('username2')">
+                        Copy Username
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 3:</strong><br>
+                    Enter this incorrect password:
+
+                    <div class="payload-box" id="password2">wrong123</div>
+
+                    <button class="copy-btn" onclick="copyValue('password2')">
+                        Copy Wrong Password
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 4:</strong><br>
+                    Click Login using the incorrect password.
+                    Repeat this until you have made three failed attempts.
+                </div>
+
+                <div class="step">
+                    <strong>Step 5:</strong><br>
+                    Observe the failed-attempt counter.
+                    After the third failure, the website should display
+                    an ACCOUNT LOCKED message and disable the login form.
+                </div>
+
+                <div class="step">
+                    <strong>What happened?</strong><br>
+                    The website counted the failed login attempts.
+                    After three failures, it blocked further attempts.
+                </div>
+
+                <div class="step">
+                    <strong>Security Impact:</strong><br>
+                    Account lockout and rate limiting can make
+                    automated password guessing more difficult.
+                </div>
+
+                <button class="hint-btn" onclick="showHint(2)">
+                    Show Hint
+                </button>
+
+                <div class="hint-box" id="hint2">
+                    Use employee as the username and wrong123 as the password.
+                    Submit the login form three times.
+                </div>
+
+                <div class="question">
+
+                    <label>
+                        <strong>Challenge Question:</strong><br>
+                        What security mechanism temporarily prevents
+                        additional login attempts after repeated failures?
+                    </label>
+
+                    <input type="text" id="answer2" placeholder="Enter your answer">
+
+                    <div class="attempt-text" id="attempt2">
+                        Incorrect attempts: 0 / 2
+                    </div>
+
+                    <button class="check-btn" onclick="checkAnswer(2)">
+                        Submit Answer
+                    </button>
+
+                    <button class="answer-btn" id="reveal2" onclick="showAnswer(2)">
+                        Show Answer
+                    </button>
+
+                    <div class="answer-box" id="answerBox2">
+                        Answer: Account Lockout.
+                    </div>
+
+                    <div class="feedback" id="feedback2"></div>
+
+                    <button class="next-btn" id="next2" onclick="nextMission(3)">
+                        Next Mission →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MISSION 3 -->
+
+            <div class="mission" id="mission3">
+
+                <div class="mission-number">MISSION 03</div>
+                <h2>Session Management</h2>
+
+                <p class="description">
+                    Learn how applications maintain an authenticated
+                    user's access and what should happen after logout.
+                </p>
+
+                <div class="theory-box">
+
+                    <h3>📘 Understand Session Management</h3>
+
+                    <strong>What is a session?</strong>
+
+                    <p>
+                        A session allows a web application to remember
+                        that a user has successfully logged in.
+                    </p>
+
+                    <strong>How does it work?</strong>
+
+                    <ul>
+                        <li>The user enters valid login credentials.</li>
+                        <li>The application establishes an authenticated session.</li>
+                        <li>The user can access protected pages.</li>
+                    </ul>
+
+                    <strong>What happens during logout?</strong>
+
+                    <p>
+                        The application should invalidate the authenticated
+                        session. The user should no longer be able to access
+                        protected pages without logging in again.
+                    </p>
+
+                    <strong>Important security practices:</strong>
+
+                    <ul>
+                        <li>Use secure session cookies.</li>
+                        <li>Set appropriate session expiration times.</li>
+                        <li>Regenerate session identifiers after login.</li>
+                        <li>Invalidate sessions after logout.</li>
+                    </ul>
+
+                </div>
+
+                <div class="task-box">
+                    <strong>Your Task:</strong><br>
+                    Log in, access the dashboard, log out and then
+                    test whether the protected dashboard can still
+                    be accessed.
+                </div>
+
+                <div class="step">
+                    <strong>Step 1 — Log in:</strong><br>
+                    The website has been restarted for this mission.
+                    Use these credentials:
+
+                    <p><strong>Username:</strong></p>
+                    <div class="payload-box" id="username3">employee</div>
+
+                    <button class="copy-btn" onclick="copyValue('username3')">
+                        Copy Username
+                    </button>
+
+                    <p><strong>Password:</strong></p>
+                    <div class="payload-box" id="password3">123456</div>
+
+                    <button class="copy-btn" onclick="copyValue('password3')">
+                        Copy Password
+                    </button>
+                </div>
+
+                <div class="step">
+                    <strong>Step 2 — Access the dashboard:</strong><br>
+                    Click Login. The Employee Dashboard should appear.
+                    This represents an authenticated user.
+                </div>
+
+                <div class="step">
+                    <strong>Step 3 — Log out:</strong><br>
+                    Click the Logout button on the Employee Dashboard.
+                    The website should return to the login page.
+                </div>
+
+                <div class="step">
+                    <strong>Step 4 — Test protected access:</strong><br>
+                    On the login page, click the purple button:
+                    <strong>Try Accessing Protected Dashboard</strong>.
+                </div>
+
+                <div class="step">
+                    <strong>Step 5 — Observe the result:</strong><br>
+                    You should see an <strong>Access Denied</strong>
+                    message because you have logged out.
+                </div>
+
+                <div class="step">
+                    <strong>What did you learn?</strong><br>
+                    After logout, an application should invalidate
+                    the user's authenticated session. Protected pages
+                    should not remain accessible.
+                </div>
+
+                <div class="step">
+                    <strong>Security Impact:</strong><br>
+                    Improper session management can expose private
+                    information and allow unauthorised account access.
+                </div>
+
+                <button class="hint-btn" onclick="showHint(3)">
+                    Show Hint
+                </button>
+
+                <div class="hint-box" id="hint3">
+                    First log in with employee / 123456.
+                    Then click Logout. On the login page, click the
+                    purple Try Accessing Protected Dashboard button.
+                </div>
+
+                <div class="question">
+
+                    <label>
+                        <strong>Challenge Question:</strong><br>
+                        What should an application invalidate
+                        when a user logs out?
+                    </label>
+
+                    <input type="text" id="answer3" placeholder="Enter your answer">
+
+                    <div class="attempt-text" id="attempt3">
+                        Incorrect attempts: 0 / 2
+                    </div>
+
+                    <button class="check-btn" onclick="checkAnswer(3)">
+                        Submit Answer
+                    </button>
+
+                    <button class="answer-btn" id="reveal3" onclick="showAnswer(3)">
+                        Show Answer
+                    </button>
+
+                    <div class="answer-box" id="answerBox3">
+                        Answer: Session. The authenticated session
+                        should be invalidated during logout.
+                    </div>
+
+                    <div class="feedback" id="feedback3"></div>
+
+                    <button class="next-btn" id="next3" onclick="finishLab()">
+                        Complete Authentication Lab →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETION -->
+
+        <div class="completion" id="completion">
+
+            <h2>🎉 Authentication Lab Completed!</h2>
+
+            <p>
+                You have successfully completed all three
+                authentication security missions.
+            </p>
+
+            <p>
+                You learned about weak passwords,
+                brute-force protection, account lockout
+                and session management.
+            </p>
+
+            <h3 style="color:#45d6a0;">Missions Completed: 3 / 3</h3>
+
+            <a href="/learn/security-misconfigurations">
+                Continue to Security Misconfigurations →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const completedMissions = new Set();
+
+const attempts = {
+    1: 0,
+    2: 0,
+    3: 0
+};
+
+const answers = {
+    1: ["weak password", "weak passwords"],
+    2: ["account lockout", "lockout"],
+    3: ["session", "user session", "authenticated session"]
+};
+
+
+function copyValue(id) {
+
+    const value = document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(value).then(function() {
+
+        alert("Copied successfully!");
+
+    }).catch(function() {
+
+        const temporary = document.createElement("textarea");
+
+        temporary.value = value;
+
+        document.body.appendChild(temporary);
+
+        temporary.select();
+
+        document.execCommand("copy");
+
+        temporary.remove();
+
+        alert("Copied successfully!");
+
+    });
+
+}
+
+
+function showHint(number) {
+    document.getElementById("hint" + number).style.display = "block";
+}
+
+
+function checkAnswer(number) {
+
+    const input = document.getElementById("answer" + number);
+
+    const feedback = document.getElementById("feedback" + number);
+
+    const userAnswer = input.value.trim().toLowerCase();
+
+    if (completedMissions.has(number)) return;
+
+    if (!userAnswer) {
+
+        feedback.style.display = "block";
+        feedback.innerText = "Please enter an answer first.";
+
+        return;
+    }
+
+    if (answers[number].includes(userAnswer)) {
+
+        completedMissions.add(number);
+
+        feedback.style.display = "block";
+        feedback.innerText = "Correct! Mission completed successfully.";
+
+        feedback.style.background = "#183d36";
+        feedback.style.color = "#a5f3d5";
+
+        input.disabled = true;
+
+        document.getElementById("next" + number).style.display = "block";
+
+        document.querySelector(
+            "#mission" + number + " .check-btn"
+        ).disabled = true;
+
+        updateProgress();
+
+    } else {
+
+        attempts[number]++;
+
+        document.getElementById("attempt" + number).innerText =
+            "Incorrect attempts: " + attempts[number] + " / 2";
+
+        feedback.style.display = "block";
+        feedback.style.background = "#4b252d";
+        feedback.style.color = "#ffc4cc";
+        feedback.innerText = "Incorrect answer. Try again!";
+
+        if (attempts[number] >= 2) {
+
+            document.getElementById("reveal" + number).style.display = "block";
+
+        }
+    }
+}
+
+
+function showAnswer(number) {
+
+    document.getElementById("answerBox" + number).style.display = "block";
+
+}
+
+
+function nextMission(number) {
+
+    // Mission 3 needs a fresh login because Mission 2 locks the account.
+    if (number === 3) {
+
+        const frame = document.getElementById("demoFrame");
+
+        frame.src = "/auth-demo?mission3=" + Date.now();
+
+    }
+
+    document.querySelectorAll(".mission").forEach(function(mission) {
+        mission.classList.remove("active");
+    });
+
+    document.getElementById("mission" + number).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function updateProgress() {
+
+    const count = completedMissions.size;
+
+    document.getElementById("progressCount").innerText =
+        count + " / 3 Completed";
+
+    document.getElementById("progressFill").style.width =
+        (count / 3 * 100) + "%";
+
+}
+
+
+function finishLab() {
+
+    if (completedMissions.size !== 3) return;
+
+    document.getElementById("labContent").style.display = "none";
+
+    document.getElementById("completion").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>

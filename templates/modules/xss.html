@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Site Scripting | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1f;
+            color: #e5e7eb;
+        }
+
+        nav {
+            background: #101a2e;
+            padding: 20px 8%;
+            border-bottom: 1px solid #263a59;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .module-label {
+            color: #22d3ee;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .intro {
+            color: #aab7cc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #111d33;
+            border: 1px solid #263a59;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #22d3ee;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            background: #081528;
+            border-left: 4px solid #22d3ee;
+            padding: 16px;
+            margin-top: 15px;
+            color: #aab7cc;
+            line-height: 1.7;
+        }
+
+        pre {
+            background: #081528;
+            border: 1px solid #263a59;
+            border-radius: 7px;
+            padding: 16px;
+            margin-top: 12px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            color: #a5f3fc;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        .next-section {
+            text-align: center;
+            background: #11243a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 35px;
+        }
+
+        .next-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .next-section p {
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #06b6d4;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #22d3ee;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            border-top: 1px solid #263a59;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CyberLab</div>
+        <a href="/learn">Learning Hub</a>
+    </nav>
+
+    <div class="container">
+
+        <a href="/learn" class="back-link">← Back to Learning Hub</a>
+
+        <div class="module-label">MODULE 04 · THEORY</div>
+
+        <h1>Cross-Site Scripting (XSS)</h1>
+
+        <p class="intro">
+            Cross-Site Scripting is a common web application
+            vulnerability that occurs when untrusted content
+            is handled unsafely by a website. Let's understand
+            how XSS works and how developers can prevent it.
+        </p>
+
+        <div class="content-box">
+            <h2>1. What is Cross-Site Scripting?</h2>
+
+            <p>
+                Cross-Site Scripting (XSS) is a web security
+                vulnerability that allows attackers to inject
+                malicious scripts into web pages viewed by other users.
+                These scripts may execute in the user's browser
+                when the vulnerable page is opened.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h2>2. How Does XSS Work?</h2>
+
+            <p>
+                Many websites allow users to submit information
+                through forms, search boxes and comment sections.
+                If the website displays this information without
+                properly handling it, a browser may interpret
+                unwanted content as executable code.
+            </p>
+
+            <div class="example">
+                Example: Imagine a website with a comment section.
+                If submitted content is displayed unsafely,
+                someone could attempt to insert a script instead
+                of an ordinary comment.
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Types of XSS</h2>
+
+            <ul>
+                <li>
+                    <strong>Stored XSS:</strong>
+                    Malicious content is stored on the server
+                    and displayed to other users.
+                </li>
+
+                <li>
+                    <strong>Reflected XSS:</strong>
+                    Malicious content is included in a request
+                    and reflected immediately in the response.
+                </li>
+
+                <li>
+                    <strong>DOM-Based XSS:</strong>
+                    The vulnerability occurs when client-side
+                    JavaScript handles untrusted data unsafely
+                    and modifies the webpage.
+                </li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Understanding innerHTML and textContent</h2>
+
+            <p>
+                JavaScript uses properties to display or change
+                content on a webpage. Two important properties
+                are <strong>innerHTML</strong> and
+                <strong>textContent</strong>.
+            </p>
+
+            <br>
+
+            <p><strong>What is innerHTML?</strong></p>
+
+            <p>
+                <strong>innerHTML</strong> is a JavaScript property
+                used to read or change the HTML content inside
+                an element.
+            </p>
+
+            <p>
+                When a value is inserted using innerHTML, the
+                browser interprets it as HTML. This means that
+                if untrusted user input is inserted directly,
+                unwanted HTML elements or scripts may execute.
+            </p>
+
+            <pre><code>results.innerHTML = userInput;</code></pre>
+
+            <div class="example">
+                In simple words: innerHTML tells the browser
+                to interpret the supplied content as HTML.
+                Using it carelessly with user input can create
+                an XSS vulnerability.
+            </div>
+
+            <br>
+
+            <p><strong>What is textContent?</strong></p>
+
+            <p>
+                <strong>textContent</strong> displays the supplied
+                value as ordinary text rather than interpreting
+                it as HTML.
+            </p>
+
+            <pre><code>results.textContent = userInput;</code></pre>
+
+            <div class="example">
+                In simple words: textContent tells the browser
+                to display the supplied content as text.
+                HTML-like input is displayed instead of being
+                interpreted as HTML.
+            </div>
+
+            <br>
+
+            <p><strong>Difference between the two:</strong></p>
+
+            <ul>
+                <li>
+                    <strong>innerHTML:</strong>
+                    Interprets the supplied content as HTML.
+                </li>
+
+                <li>
+                    <strong>textContent:</strong>
+                    Treats the supplied content as plain text.
+                </li>
+            </ul>
+
+            <div class="example">
+                <strong>Important Security Lesson:</strong>
+                Avoid inserting untrusted user input directly
+                using innerHTML. When displaying plain user
+                text, prefer textContent. This helps prevent
+                dangerous input from being interpreted as HTML.
+            </div>
+
+            <br>
+
+            <p>
+                <strong>Connection to the CyberLab Practice Lab:</strong>
+                In the XSS lab, you will enter input into an
+                employee search box and a feedback form.
+                The vulnerable demo uses innerHTML to insert
+                that input into the webpage. Your task is to
+                observe how unsafe input can modify the website.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h2>5. Risks of XSS</h2>
+
+            <ul>
+                <li>Unauthorized actions performed in a user's session.</li>
+                <li>Exposure of sensitive information.</li>
+                <li>Website content manipulation.</li>
+                <li>Phishing through fake webpage elements.</li>
+                <li>Damage to user trust and website reputation.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>6. Prevention Methods</h2>
+
+            <ul>
+                <li>Validate and safely handle user input.</li>
+                <li>Use context-appropriate output encoding.</li>
+                <li>Avoid inserting untrusted content using unsafe JavaScript methods.</li>
+                <li>Use textContent when displaying plain user text.</li>
+                <li>Implement a suitable Content Security Policy (CSP).</li>
+                <li>Use secure development frameworks and libraries.</li>
+                <li>Regularly test applications for security weaknesses.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>7. Common XSS Testing Tools</h2>
+
+            <ul>
+                <li><strong>Burp Suite:</strong> Helps inspect and modify web requests.</li>
+                <li><strong>OWASP ZAP:</strong> Helps identify web application vulnerabilities.</li>
+                <li><strong>Browser Developer Tools:</strong> Helps inspect webpage elements and JavaScript behaviour.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>8. Ethical Considerations</h2>
+
+            <p>
+                XSS testing should only be performed on applications
+                you own or have permission to assess.
+                CyberLab uses controlled simulations to demonstrate
+                how this vulnerability works without affecting
+                real users or websites.
+            </p>
+        </div>
+
+        <div class="next-section">
+
+            <h2>Ready to Apply What You've Learned?</h2>
+
+            <p>
+                You've completed the XSS theory.
+                Now enter the guided practice lab to explore
+                how unsafe user input can affect a web application
+                and how to handle it securely.
+            </p>
+
+            <a href="/labs/xss" class="button">
+                Start Practice Lab →
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 CyberLab | Learn • Practice • Secure
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,785 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberLab Completion Celebration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1e;
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: #101c30;
+            padding: 22px 8%;
+            border-bottom: 1px solid #263a55;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #22d3ee;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 50px auto;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .celebration-icon {
+            font-size: 75px;
+            margin-bottom: 20px;
+            animation: bounce 1.2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        h1 {
+            font-size: 38px;
+            color: #22d3ee;
+            margin-bottom: 18px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        /* GEN Z ACHIEVEMENT */
+
+        .achievement {
+            display: inline-block;
+            background: linear-gradient(135deg, #172f49, #263354);
+            border: 1px solid #22d3ee;
+            border-radius: 12px;
+            padding: 15px 22px;
+            color: #a5f3fc;
+            font-size: 15px;
+            font-weight: bold;
+            line-height: 1.7;
+            margin: 5px 0 18px;
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.12);
+        }
+
+        /* BIG DANCING CAT */
+
+        .cat-stage {
+            width: 240px;
+            height: 245px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .cat-svg {
+            width: 220px;
+            height: 235px;
+            overflow: visible;
+        }
+
+        .cat-body {
+            transform-origin: 110px 165px;
+            animation: bodyDance 0.55s infinite alternate ease-in-out;
+        }
+
+        .cat-head {
+            transform-origin: 110px 83px;
+            animation: headDance 0.4s infinite alternate ease-in-out;
+        }
+
+        .cat-left-arm {
+            transform-origin: 77px 119px;
+            animation: leftArm 0.35s infinite alternate ease-in-out;
+        }
+
+        .cat-right-arm {
+            transform-origin: 143px 119px;
+            animation: rightArm 0.35s infinite alternate ease-in-out;
+        }
+
+        .cat-left-leg {
+            transform-origin: 92px 194px;
+            animation: leftLeg 0.4s infinite alternate ease-in-out;
+        }
+
+        .cat-right-leg {
+            transform-origin: 128px 194px;
+            animation: rightLeg 0.4s infinite alternate ease-in-out;
+        }
+
+        .cat-tail {
+            transform-origin: 151px 166px;
+            animation: tailDance 0.45s infinite alternate ease-in-out;
+        }
+
+        @keyframes bodyDance {
+            from {
+                transform: rotate(-8deg) translateY(0);
+            }
+
+            to {
+                transform: rotate(8deg) translateY(-9px);
+            }
+        }
+
+        @keyframes headDance {
+            from {
+                transform: rotate(-12deg);
+            }
+
+            to {
+                transform: rotate(12deg);
+            }
+        }
+
+        @keyframes leftArm {
+            from {
+                transform: rotate(-35deg);
+            }
+
+            to {
+                transform: rotate(40deg);
+            }
+        }
+
+        @keyframes rightArm {
+            from {
+                transform: rotate(35deg);
+            }
+
+            to {
+                transform: rotate(-40deg);
+            }
+        }
+
+        @keyframes leftLeg {
+            from {
+                transform: rotate(18deg);
+            }
+
+            to {
+                transform: rotate(-25deg);
+            }
+        }
+
+        @keyframes rightLeg {
+            from {
+                transform: rotate(-18deg);
+            }
+
+            to {
+                transform: rotate(25deg);
+            }
+        }
+
+        @keyframes tailDance {
+            from {
+                transform: rotate(-30deg);
+            }
+
+            to {
+                transform: rotate(35deg);
+            }
+        }
+
+        .dance-note {
+            color: #a78bfa;
+            font-size: 13px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .score-card {
+            background: #101c30;
+            border: 1px solid #263a55;
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .score-card h2 {
+            color: #22d3ee;
+            margin-bottom: 15px;
+        }
+
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #86efac;
+        }
+
+        .message-card {
+            background: #14243b;
+            border: 1px solid #263a55;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .message-card h2 {
+            color: #22d3ee;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .pending-item {
+            background: #3b2b16;
+            border: 1px solid #92400e;
+            color: #fcd34d;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            background: #123524;
+            border: 1px solid #166534;
+            color: #86efac;
+            padding: 17px;
+            border-radius: 8px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .locked {
+            background: #3b2b16;
+            border: 1px solid #92400e;
+            color: #fcd34d;
+            padding: 17px;
+            border-radius: 8px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .primary {
+            background: #06b6d4;
+            color: #06111f;
+        }
+
+        .secondary {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #475569;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* CONFETTI */
+
+        .confetti {
+            position: fixed;
+            top: -20px;
+            width: 9px;
+            height: 14px;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #64748b;
+            border-top: 1px solid #263a55;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 600px) {
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                margin-top: 30px;
+                padding: 18px;
+            }
+
+            .achievement {
+                font-size: 13px;
+            }
+
+            .cat-stage {
+                transform: scale(0.9);
+                margin-bottom: 5px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            .cat-svg *,
+            .celebration-icon {
+                animation: none !important;
+            }
+
+            .confetti {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CyberLab</div>
+</header>
+
+
+<div class="container">
+
+    <div class="celebration-icon">🎉</div>
+
+    <h1>You've Made It This Far!</h1>
+
+    <p class="subtitle">
+        Every vulnerability you explored and every challenge you solved
+        helped you take another step towards becoming more cyber-aware.
+    </p>
+
+
+    <!-- GEN Z ACHIEVEMENT -->
+
+    <div class="achievement">
+        🚀 Main Character Energy: You debugged, explored, survived
+        the cyber challenges and officially levelled up.
+        Hacker era unlocked! 🔐
+    </div>
+
+
+    <!-- FULL BODY DANCING CAT -->
+
+    <div class="cat-stage">
+
+        <svg class="cat-svg" viewBox="0 0 220 235"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img" aria-label="A full-body cartoon cat dancing">
+
+            <!-- TAIL -->
+
+            <g class="cat-tail">
+                <path d="M148 165 C185 175 188 125 172 115 C160 106 154 122 165 127"
+                      fill="none"
+                      stroke="#a78bfa"
+                      stroke-width="12"
+                      stroke-linecap="round"/>
+
+                <path d="M172 115 L165 127"
+                      fill="none"
+                      stroke="#c4b5fd"
+                      stroke-width="5"
+                      stroke-linecap="round"/>
+            </g>
+
+
+            <!-- BODY -->
+
+            <g class="cat-body">
+
+                <ellipse cx="110" cy="164"
+                         rx="43" ry="43"
+                         fill="#a78bfa"/>
+
+                <ellipse cx="110" cy="166"
+                         rx="25" ry="29"
+                         fill="#ddd6fe"/>
+
+
+                <!-- LEFT ARM -->
+
+                <g class="cat-left-arm">
+
+                    <path d="M78 124 Q49 108 44 83"
+                          fill="none"
+                          stroke="#a78bfa"
+                          stroke-width="17"
+                          stroke-linecap="round"/>
+
+                    <circle cx="44" cy="81" r="11"
+                            fill="#c4b5fd"/>
+
+                    <path d="M44 75 L39 68 M44 75 L49 67"
+                          stroke="#7c3aed"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                </g>
+
+
+                <!-- RIGHT ARM -->
+
+                <g class="cat-right-arm">
+
+                    <path d="M142 124 Q171 108 176 83"
+                          fill="none"
+                          stroke="#a78bfa"
+                          stroke-width="17"
+                          stroke-linecap="round"/>
+
+                    <circle cx="176" cy="81" r="11"
+                            fill="#c4b5fd"/>
+
+                    <path d="M176 75 L171 68 M176 75 L181 67"
+                          stroke="#7c3aed"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                </g>
+
+
+                <!-- LEFT LEG -->
+
+                <g class="cat-left-leg">
+
+                    <path d="M91 190 L83 214"
+                          stroke="#a78bfa"
+                          stroke-width="17"
+                          stroke-linecap="round"/>
+
+                    <ellipse cx="79" cy="218"
+                             rx="14" ry="8"
+                             fill="#c4b5fd"/>
+
+                </g>
+
+
+                <!-- RIGHT LEG -->
+
+                <g class="cat-right-leg">
+
+                    <path d="M129 190 L137 214"
+                          stroke="#a78bfa"
+                          stroke-width="17"
+                          stroke-linecap="round"/>
+
+                    <ellipse cx="141" cy="218"
+                             rx="14" ry="8"
+                             fill="#c4b5fd"/>
+
+                </g>
+
+
+                <!-- BODY DETAIL -->
+
+                <circle cx="110" cy="151" r="5"
+                        fill="#a78bfa"/>
+
+            </g>
+
+
+            <!-- HEAD -->
+
+            <g class="cat-head">
+
+                <!-- EARS -->
+
+                <path d="M72 73 L66 31 L103 54 Z"
+                      fill="#a78bfa"/>
+
+                <path d="M148 73 L154 31 L117 54 Z"
+                      fill="#a78bfa"/>
+
+                <path d="M77 59 L73 41 L94 56 Z"
+                      fill="#f9a8d4"/>
+
+                <path d="M143 59 L147 41 L126 56 Z"
+                      fill="#f9a8d4"/>
+
+
+                <!-- FACE -->
+
+                <ellipse cx="110" cy="83"
+                         rx="46" ry="39"
+                         fill="#c4b5fd"/>
+
+
+                <!-- EYES -->
+
+                <ellipse cx="94" cy="81"
+                         rx="5" ry="7"
+                         fill="#172554"/>
+
+                <ellipse cx="126" cy="81"
+                         rx="5" ry="7"
+                         fill="#172554"/>
+
+
+                <!-- NOSE -->
+
+                <path d="M106 94 Q110 88 114 94 Q110 100 106 94"
+                      fill="#fb7185"/>
+
+
+                <!-- SMILE -->
+
+                <path d="M110 99 Q102 108 96 99"
+                      fill="none"
+                      stroke="#7c3aed"
+                      stroke-width="2.5"
+                      stroke-linecap="round"/>
+
+                <path d="M110 99 Q118 108 124 99"
+                      fill="none"
+                      stroke="#7c3aed"
+                      stroke-width="2.5"
+                      stroke-linecap="round"/>
+
+
+                <!-- WHISKERS -->
+
+                <path d="M65 91 L88 95 M65 101 L87 100
+                         M132 95 L155 91 M133 100 L155 101"
+                      stroke="#7c3aed"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+
+
+                <!-- CHEEKS -->
+
+                <ellipse cx="80" cy="94"
+                         rx="7" ry="4"
+                         fill="#f9a8d4"
+                         opacity="0.8"/>
+
+                <ellipse cx="140" cy="94"
+                         rx="7" ry="4"
+                         fill="#f9a8d4"
+                         opacity="0.8"/>
+
+            </g>
+
+        </svg>
+
+    </div>
+
+    <p class="dance-note">
+        🐱 Your cybersecurity buddy is celebrating too!
+    </p>
+
+
+    <!-- FINAL SCORE -->
+
+    <div class="score-card">
+
+        <h2>Your Final Assessment Score</h2>
+
+        <div class="score">
+            {{ result.score }} / {{ result.total }}
+        </div>
+
+        <p style="color:#94a3b8; margin-top:10px;">
+            {{ result.percentage }}% achieved
+        </p>
+
+    </div>
+
+
+    <!-- JOURNEY STATUS -->
+
+    <div class="message-card">
+
+        <h2>🏆 Your CyberLab Journey</h2>
+
+        <p style="color:#94a3b8; margin-bottom:18px; text-align:center;">
+            Completed {{ completed_count }} out of {{ total_modules }} modules.
+        </p>
+
+
+        {% if eligible %}
+
+            <div class="success">
+
+                <h3 style="margin-bottom:10px;">
+                    🎊 ALL REQUIREMENTS COMPLETED!
+                </h3>
+
+                You've completed all six learning modules and passed
+                the final assessment.
+
+                <br><br>
+
+                Your CyberLab certificate is now unlocked!
+
+            </div>
+
+        {% else %}
+
+            <div class="locked">
+
+                <h3 style="margin-bottom:10px;">
+                    🔒 Certificate Still Locked
+                </h3>
+
+                You're making progress, but a few requirements
+                still need to be completed.
+
+            </div>
+
+            {% if pending %}
+
+                <h3 style="color:#fcd34d; margin:22px 0 14px;">
+                    Modules Remaining:
+                </h3>
+
+                {% for module_id, module_name in pending.items() %}
+
+                    <div class="pending-item">
+                        ◷ {{ module_name }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+
+            {% if not result.passed %}
+
+                <p style="color:#fca5a5; margin-top:20px; line-height:1.7;">
+                    You need at least 70% in the final assessment.
+                    Review the learning material and retake the quiz.
+                </p>
+
+            {% endif %}
+
+            <p style="color:#94a3b8; margin-top:18px; line-height:1.7;">
+                Complete all six modules and pass the final assessment
+                to unlock your certificate.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- NAVIGATION BUTTONS -->
+
+    <div class="buttons">
+
+        {% if eligible %}
+
+            <a href="/certificate" class="btn primary">
+                🎓 Get My Certificate
+            </a>
+
+        {% else %}
+
+            <a href="/learn" class="btn primary">
+                Continue Learning
+            </a>
+
+            <a href="/quiz" class="btn secondary">
+                Retake Assessment
+            </a>
+
+        {% endif %}
+
+        <a href="/" class="btn secondary">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+    CyberLab | Interactive Cybersecurity Learning Platform
+</footer>
+
+
+<!-- CONFETTI ANIMATION -->
+
+<script>
+
+    function createConfetti() {
+
+        for (let i = 0; i < 90; i++) {
+
+            const piece = document.createElement("div");
+
+            piece.className = "confetti";
+
+            piece.style.left = Math.random() * 100 + "vw";
+
+            piece.style.animationDuration =
+                (Math.random() * 3 + 2) + "s";
+
+            piece.style.animationDelay =
+                Math.random() * 2 + "s";
+
+            piece.style.background =
+                ["#22d3ee", "#a78bfa", "#facc15",
+                 "#86efac", "#fb7185"][Math.floor(Math.random() * 5)];
+
+            document.body.appendChild(piece);
+
+            setTimeout(() => {
+                piece.remove();
+            }, 6500);
+
+        }
+
+    }
+
+    createConfetti();
+
+</script>
+
+</body>
+</html>
+```

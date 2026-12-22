@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Injection Lab | CyberLab</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: #e2e8f0;
+}
+
+header {
+    background: #111c32;
+    padding: 18px 25px;
+    border-bottom: 1px solid #263650;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    color: #22d3ee;
+    font-size: 21px;
+}
+
+header a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+    align-items: start;
+}
+
+/* LEFT WEBSITE */
+
+.website-panel {
+    position: sticky;
+    top: 15px;
+    height: calc(100vh - 30px);
+    display: flex;
+    flex-direction: column;
+    background: #111c32;
+    border: 1px solid #263650;
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.panel-heading {
+    padding: 16px;
+    background: #172641;
+    border-bottom: 1px solid #263650;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+    color: #22d3ee;
+}
+
+.reset-button {
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+iframe {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: none;
+    background: white;
+}
+
+/* RIGHT PANEL */
+
+.mission-panel {
+    background: #111c32;
+    border: 1px solid #263650;
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.mission-content {
+    padding: 22px;
+}
+
+.intro {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.progress {
+    background: #263650;
+    height: 7px;
+    border-radius: 10px;
+    margin: 15px 0 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #22c55e;
+    transition: 0.3s;
+}
+
+.mission-card {
+    border: 1px solid #334155;
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.mission-card:hover,
+.mission-card.active {
+    border-color: #22d3ee;
+    background: #172641;
+}
+
+.mission-card.completed {
+    border-color: #22c55e;
+}
+
+.mission-card h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.mission-card p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.mission-details {
+    display: none;
+    margin-top: 22px;
+    border-top: 1px solid #334155;
+    padding-top: 22px;
+}
+
+.mission-details h3 {
+    color: #22d3ee;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    color: #f8fafc;
+    font-size: 14px;
+    margin: 18px 0 10px;
+}
+
+.instruction-box {
+    background: #172641;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 3px solid #22d3ee;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+.instruction-box ol {
+    padding-left: 20px;
+}
+
+.instruction-box li {
+    margin-bottom: 7px;
+}
+
+.credential-box {
+    background: #0b1120;
+    border: 1px solid #334155;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.credential-box p {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #cbd5e1;
+}
+
+.credential-box code {
+    color: #facc15;
+    font-family: Consolas, monospace;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.copy-button {
+    background: #334155;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 11px;
+    cursor: pointer;
+    font-size: 11px;
+    margin: 5px 5px 5px 0;
+}
+
+.copy-button:hover {
+    background: #475569;
+}
+
+.copy-status {
+    color: #4ade80;
+    font-size: 12px;
+    margin-top: 8px;
+    min-height: 16px;
+}
+
+.primary-button {
+    width: 100%;
+    background: #0891b2;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 17px;
+}
+
+.primary-button:hover {
+    background: #0e7490;
+}
+
+.challenge {
+    display: none;
+    margin-top: 20px;
+    background: #172641;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.challenge h4 {
+    color: #facc15;
+    margin-bottom: 12px;
+}
+
+.challenge p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.challenge input {
+    width: 100%;
+    padding: 11px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #0b1120;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.hint {
+    display: none;
+    color: #facc15;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.next-button {
+    display: none;
+    width: 100%;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.secure-example {
+    background: #0b1120;
+    border: 1px solid #22c55e;
+    border-radius: 8px;
+    padding: 15px;
+    color: #86efac;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin-top: 12px;
+}
+
+.warning {
+    background: #422006;
+    color: #fde68a;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+.completion {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.completion-box {
+    background: #172641;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    border: 1px solid #22c55e;
+}
+
+.completion-box h2 {
+    color: #4ade80;
+    margin: 15px 0;
+}
+
+.completion-box p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.completion-box a {
+    display: block;
+    background: #0891b2;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 7px;
+    margin-top: 20px;
+}
+
+@media(max-width: 900px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .website-panel {
+        position: relative;
+        top: auto;
+        height: 600px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>⚡ CyberLab | SQL Injection</h2>
+    <a href="/learn/sql-injection">← Back to Theory</a>
+</header>
+
+<div class="workspace">
+
+    <section class="website-panel">
+
+        <div class="panel-heading">
+            <h3>🌐 TechNova Login Website</h3>
+
+            <button class="reset-button" onclick="resetWebsite()">
+                Reset Website
+            </button>
+        </div>
+
+        <iframe id="targetFrame" src="/sql-demo"></iframe>
+
+    </section>
+
+
+    <section class="mission-panel">
+
+        <div class="panel-heading">
+            <h3>🎯 SQL Injection Mission Centre</h3>
+        </div>
+
+        <div class="mission-content">
+
+            <p class="intro">
+                Welcome to the SQL Injection practical lab!
+                Complete all three missions in order. Use the
+                login website on the left and follow the exact
+                instructions provided here.
+            </p>
+
+            <p style="font-size:12px;color:#94a3b8;">
+                LAB PROGRESS
+            </p>
+
+            <div class="progress">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="mission-card" id="card1" onclick="startMission(1)">
+                <h4>🔐 Mission 1: Normal and Incorrect Login</h4>
+                <p>Test successful and unsuccessful authentication.</p>
+            </div>
+
+            <div class="mission-card" id="card2" onclick="startMission(2)">
+                <h4>⚠️ Mission 2: SQL Injection Attack</h4>
+                <p>Perform an authentication bypass in the local training application.</p>
+            </div>
+
+            <div class="mission-card" id="card3" onclick="startMission(3)">
+                <h4>🛡️ Mission 3: Secure Authentication</h4>
+                <p>Learn how parameterized queries prevent SQL injection.</p>
+            </div>
+
+            <div class="mission-details" id="missionDetails">
+
+                <h3 id="missionTitle"></h3>
+
+                <div id="missionDescription"></div>
+
+                <button class="primary-button"
+                    id="actionButton"
+                    onclick="missionAction()">
+                    Start Mission
+                </button>
+
+                <div class="challenge" id="challenge">
+
+                    <h4>🧠 Mission Challenge</h4>
+
+                    <p id="question"></p>
+
+                    <input type="text"
+                        id="answerInput"
+                        placeholder="Type your answer here">
+
+                    <button class="primary-button"
+                        id="submitAnswer"
+                        onclick="checkAnswer()">
+                        Submit Answer
+                    </button>
+
+                    <button class="copy-button"
+                        onclick="showHint()">
+                        💡 Show Hint
+                    </button>
+
+                    <button class="copy-button"
+                        id="showAnswerButton"
+                        onclick="revealAnswer()"
+                        style="display:none;">
+                        👁 Show Answer
+                    </button>
+
+                    <p class="hint" id="hintText"></p>
+
+                    <p class="feedback" id="feedback"></p>
+
+                    <div id="revealedAnswer"
+                        class="instruction-box"
+                        style="display:none;margin-top:12px;">
+                    </div>
+
+                </div>
+
+                <button class="next-button"
+                    id="nextButton"
+                    onclick="nextMission()">
+                    Next Mission →
+                </button>
+
+            </div>
+
+            <div class="warning">
+                ⚠️ Training environment only. All exercises use a
+                fictional local application and dummy employee
+                information. Do not use these techniques against
+                websites without permission.
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+
+<div class="completion" id="completionPopup">
+
+    <div class="completion-box">
+
+        <div style="font-size:50px;">🎉</div>
+
+        <h2>SQL INJECTION LAB COMPLETED!</h2>
+
+        <p>
+            Congratulations! You have explored normal authentication,
+            incorrect login, SQL injection and secure query practices.
+        </p>
+
+        <a href="/learn/xss">Continue to Next Module →</a>
+
+        <a href="/" style="background:#334155;">Back to Home</a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const injectionPayload = "' OR '1'='1' -- ";
+
+let currentMission = 0;
+let attempts = 0;
+let completedMissions = new Set();
+
+
+const missions = {
+
+    1: {
+        title: "Mission 1: Normal and Incorrect Login",
+
+        description: `
+
+            <h4 class="section-title">🎯 Objective</h4>
+
+            <div class="instruction-box">
+                Test the login system using correct credentials
+                and incorrect credentials. Observe the difference.
+            </div>
+
+            <h4 class="section-title">🔑 Correct Login Credentials</h4>
+
+            <div class="credential-box">
+                <p>Username: <code>admin</code></p>
+                <button class="copy-button"
+                    onclick="copyText('admin','correctStatus')">
+                    📋 Copy Username
+                </button>
+
+                <p>Password: <code>CyberLab@123</code></p>
+                <button class="copy-button"
+                    onclick="copyText('CyberLab@123','correctStatus')">
+                    📋 Copy Password
+                </button>
+
+                <p class="copy-status" id="correctStatus"></p>
+            </div>
+
+            <h4 class="section-title">❌ Incorrect Login Credentials</h4>
+
+            <div class="credential-box">
+                <p>Username: <code>admin</code></p>
+                <button class="copy-button"
+                    onclick="copyText('admin','incorrectStatus')">
+                    📋 Copy Username
+                </button>
+
+                <p>Password: <code>wrong123</code></p>
+                <button class="copy-button"
+                    onclick="copyText('wrong123','incorrectStatus')">
+                    📋 Copy Password
+                </button>
+
+                <p class="copy-status" id="incorrectStatus"></p>
+            </div>
+
+            <h4 class="section-title">📋 Follow These Steps</h4>
+
+            <div class="instruction-box">
+                <ol>
+                    <li>Enter the incorrect credentials first.</li>
+                    <li>Click Login and observe the red failure message.</li>
+                    <li>Enter the correct credentials.</li>
+                    <li>Click Login again.</li>
+                    <li>Observe the green success message.</li>
+                    <li>Check that the Employee Dashboard opens.</li>
+                    <li>Click Logout.</li>
+                </ol>
+            </div>
+
+            <h4 class="section-title">✅ Expected Results</h4>
+
+            <div class="instruction-box">
+                Incorrect credentials: Access denied.
+                <br><br>
+                Correct credentials: Access granted and Employee Dashboard displayed.
+            </div>
+        `,
+
+        action: "I Have Tested Both Login Attempts",
+
+        question: "What happens when a user enters the correct login credentials?",
+
+        answer: ["login successful", "access granted"],
+
+        hint: "The user gets access to the employee dashboard.",
+
+        explanation: "The username and password match the database record, so the application grants access."
+    },
+
+
+    2: {
+        title: "Mission 2: SQL Injection Attack",
+
+        description: `
+
+            <h4 class="section-title">🎯 Objective</h4>
+
+            <div class="instruction-box">
+                Observe how unsafe handling of user input can
+                allow authentication bypass in this deliberately
+                vulnerable local application.
+            </div>
+
+            <h4 class="section-title">⚠️ SQL Injection Payload</h4>
+
+            <div class="credential-box">
+
+                <p>Username:</p>
+
+                <p><code>' OR '1'='1' -- </code></p>
+
+                <button class="copy-button" onclick="copyPayload()">
+                    📋 Copy SQL Injection Payload
+                </button>
+
+                <p class="copy-status" id="copyStatus"></p>
+
+                <br>
+
+                <p>Password: <code>anything</code></p>
+
+                <button class="copy-button"
+                    onclick="copyText('anything','copyStatus')">
+                    📋 Copy Password
+                </button>
+
+            </div>
+
+            <h4 class="section-title">📋 Follow These Steps</h4>
+
+            <div class="instruction-box">
+                <ol>
+                    <li>Make sure you are logged out.</li>
+                    <li>Copy the SQL injection payload.</li>
+                    <li>Paste it into the username field on the left.</li>
+                    <li>Enter <b>anything</b> as the password.</li>
+                    <li>Click Login.</li>
+                    <li>Observe the yellow success message.</li>
+                    <li>Check whether the Employee Dashboard opens.</li>
+                    <li>Click Logout after observing the result.</li>
+                </ol>
+            </div>
+
+            <h4 class="section-title">💡 What Happened?</h4>
+
+            <div class="instruction-box">
+                The application directly combines user input with
+                its SQL query.
+
+                <br><br>
+
+                The injected input changes the query condition.
+                The OR condition makes the condition true, while
+                the double hyphen starts a SQL comment.
+
+                <br><br>
+
+                The deliberately vulnerable training application
+                therefore allows access without the correct password.
+            </div>
+
+            <h4 class="section-title">✅ Expected Result</h4>
+
+            <div class="instruction-box">
+                🎉 SQL INJECTION SUCCESSFUL!
+                <br><br>
+                The training dashboard opens with a yellow
+                authentication-bypass banner.
+            </div>
+        `,
+
+        action: "I Have Tested SQL Injection",
+
+        question: "What is the name of the vulnerability demonstrated here?",
+
+        answer: ["sql injection"],
+
+        hint: "It involves inserting SQL syntax into user input.",
+
+        explanation: "SQL Injection occurs when untrusted input changes the structure or logic of a database query."
+    },
+
+
+    3: {
+        title: "Mission 3: Secure Authentication",
+
+        description: `
+
+            <h4 class="section-title">🎯 Objective</h4>
+
+            <div class="instruction-box">
+                Understand how developers can protect applications
+                using parameterized SQL queries.
+            </div>
+
+            <h4 class="section-title">🛡️ Secure SQL Query</h4>
+
+            <div class="secure-example">
+                SELECT * FROM employees
+                WHERE username = ?
+                AND password = ?
+            </div>
+
+            <h4 class="section-title">📋 Follow These Steps</h4>
+
+            <div class="instruction-box">
+                <ol>
+                    <li>Study the SQL query above.</li>
+                    <li>Notice the question mark placeholders.</li>
+                    <li>Understand that username and password are supplied separately as data.</li>
+                    <li>The database treats those values as data, not SQL instructions.</li>
+                    <li>Review why this prevents the injection demonstrated in Mission 2.</li>
+                </ol>
+            </div>
+
+            <h4 class="section-title">💡 Remember</h4>
+
+            <div class="instruction-box">
+                Parameterized queries separate SQL instructions
+                from user-provided values.
+                <br><br>
+                This prevents user input from changing the
+                structure or logic of the SQL query.
+            </div>
+
+            <h4 class="section-title">✅ Expected Result</h4>
+
+            <div class="instruction-box">
+                The application treats supplied values as ordinary
+                data instead of executable SQL instructions.
+            </div>
+        `,
+
+        action: "I Have Understood Secure Queries",
+
+        question: "What do parameterized queries treat user input as?",
+
+        answer: ["data", "ordinary data", "input as data"],
+
+        hint: "They separate user values from SQL instructions.",
+
+        explanation: "Parameterized queries treat user input as data, helping prevent SQL injection."
+    }
+
+};
+
+
+/* START MISSION */
+
+function startMission(number) {
+
+    if (number > 1 && !completedMissions.has(number - 1)) {
+        alert("Complete the previous mission first!");
+        return;
+    }
+
+    currentMission = number;
+    attempts = 0;
+
+    document.querySelectorAll(".mission-card").forEach(card => {
+        card.classList.remove("active");
+    });
+
+    document.getElementById("card" + number).classList.add("active");
+
+    const mission = missions[number];
+
+    document.getElementById("missionDetails").style.display = "block";
+    document.getElementById("missionTitle").textContent = mission.title;
+    document.getElementById("missionDescription").innerHTML = mission.description;
+
+    document.getElementById("actionButton").textContent = mission.action;
+    document.getElementById("actionButton").style.display = "block";
+
+    document.getElementById("challenge").style.display = "none";
+    document.getElementById("nextButton").style.display = "none";
+
+    document.getElementById("answerInput").value = "";
+    document.getElementById("answerInput").disabled = false;
+
+    document.getElementById("submitAnswer").disabled = false;
+    document.getElementById("submitAnswer").style.opacity = "1";
+
+    document.getElementById("showAnswerButton").style.display = "none";
+
+    document.getElementById("revealedAnswer").style.display = "none";
+    document.getElementById("revealedAnswer").textContent = "";
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("hintText").style.display = "none";
+
+    document.getElementById("missionDetails").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+
+/* OPEN CHALLENGE */
+
+function missionAction() {
+
+    document.getElementById("actionButton").style.display = "none";
+    document.getElementById("challenge").style.display = "block";
+
+    document.getElementById("question").textContent =
+        missions[currentMission].question;
+}
+
+
+/* CHECK ANSWER */
+
+function checkAnswer() {
+
+    const input = document.getElementById("answerInput");
+    const feedback = document.getElementById("feedback");
+
+    const answer = input.value.trim().toLowerCase();
+
+    const acceptedAnswers = missions[currentMission].answer;
+
+    if (acceptedAnswers.includes(answer)) {
+
+        feedback.style.color = "#4ade80";
+
+        feedback.textContent =
+            "✅ Correct! " + missions[currentMission].explanation;
+
+        completeMission();
+
+    } else {
+
+        attempts++;
+
+        feedback.style.color = "#f87171";
+
+        feedback.textContent =
+            "❌ Incorrect answer. Attempt " + attempts + " of 2. Try again!";
+
+        if (attempts >= 2) {
+
+            document.getElementById("showAnswerButton").style.display =
+                "inline-block";
+
+            feedback.textContent +=
+                " You can keep trying or reveal the answer if needed.";
+
+        }
+
+    }
+}
+
+
+/* REVEAL ANSWER WITHOUT COMPLETING MISSION */
+
+function revealAnswer() {
+
+    const mission = missions[currentMission];
+
+    const answerBox = document.getElementById("revealedAnswer");
+
+    answerBox.style.display = "block";
+
+    answerBox.innerHTML =
+        "<b>💡 Correct Answer:</b> " +
+        mission.answer[0] +
+        "<br><br>" +
+        "<b>Explanation:</b> " +
+        mission.explanation +
+        "<br><br>" +
+        "Now type the correct answer in the box above and click Submit Answer.";
+
+    document.getElementById("answerInput").disabled = false;
+
+    document.getElementById("answerInput").value = "";
+
+    document.getElementById("answerInput").focus();
+
+    document.getElementById("submitAnswer").disabled = false;
+
+    document.getElementById("feedback").textContent =
+        "✏️ Your turn! Enter the revealed answer to complete this mission.";
+
+    document.getElementById("feedback").style.color = "#facc15";
+
+}
+
+
+/* COMPLETE MISSION ONLY AFTER CORRECT SUBMISSION */
+
+function completeMission() {
+
+    completedMissions.add(currentMission);
+
+    document.getElementById("card" + currentMission).classList.add("completed");
+
+    document.getElementById("card" + currentMission).classList.remove("active");
+
+    document.getElementById("nextButton").style.display = "block";
+
+    document.getElementById("progressFill").style.width =
+        (completedMissions.size / 3 * 100) + "%";
+
+    document.getElementById("answerInput").disabled = true;
+
+    document.getElementById("submitAnswer").disabled = true;
+
+    document.getElementById("submitAnswer").style.opacity = "0.5";
+
+    document.getElementById("showAnswerButton").style.display = "none";
+
+}
+
+
+/* SHOW HINT */
+
+function showHint() {
+
+    document.getElementById("hintText").style.display = "block";
+
+    document.getElementById("hintText").textContent =
+        "💡 Hint: " + missions[currentMission].hint;
+
+}
+
+
+/* NEXT MISSION */
+
+function nextMission() {
+
+    if (currentMission < 3) {
+        startMission(currentMission + 1);
+    } else {
+        document.getElementById("completionPopup").style.display = "flex";
+    }
+
+}
+
+
+/* COPY TEXT WITH FALLBACK */
+
+async function copyText(text, statusId) {
+
+    const status = document.getElementById(statusId);
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(text);
+
+        } else {
+
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+
+            document.body.appendChild(textarea);
+
+            textarea.focus();
+            textarea.select();
+
+            const successful = document.execCommand("copy");
+
+            textarea.remove();
+
+            if (!successful) {
+                throw new Error("Copy failed");
+            }
+
+        }
+
+        if (status) {
+            status.textContent = "✅ Copied successfully!";
+        }
+
+        return true;
+
+    } catch (error) {
+
+        if (status) {
+            status.textContent = "❌ Copy failed. Please copy manually.";
+        }
+
+        return false;
+
+    }
+
+}
+
+
+/* COPY SQL INJECTION PAYLOAD */
+
+async function copyPayload() {
+
+    const copied = await copyText(injectionPayload, "copyStatus");
+
+    if (copied) {
+        document.getElementById("copyStatus").textContent =
+            "✅ Payload copied! Paste it into the username field.";
+    }
+
+}
+
+
+/* RESET WEBSITE */
+
+function resetWebsite() {
+
+    document.getElementById("targetFrame").src = "/sql-demo";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Misconfigurations | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1f;
+            color: #e5e7eb;
+        }
+
+        nav {
+            background: #101a2e;
+            padding: 20px 8%;
+            border-bottom: 1px solid #263a59;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .module-label {
+            color: #22d3ee;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .intro {
+            color: #aab7cc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #111d33;
+            border: 1px solid #263a59;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #22d3ee;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            background: #081528;
+            border-left: 4px solid #22d3ee;
+            padding: 16px;
+            margin-top: 15px;
+            color: #aab7cc;
+            line-height: 1.7;
+        }
+
+        .next-section {
+            text-align: center;
+            background: #11243a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 35px;
+        }
+
+        .next-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .next-section p {
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #06b6d4;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #22d3ee;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            border-top: 1px solid #263a59;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CyberLab</div>
+        <a href="/learn">Learning Hub</a>
+    </nav>
+
+    <div class="container">
+
+        <a href="/learn" class="back-link">← Back to Learning Hub</a>
+
+        <div class="module-label">MODULE 06 · THEORY</div>
+
+        <h1>Security Misconfigurations</h1>
+
+        <p class="intro">
+            Security misconfigurations occur when applications,
+            servers or systems are not configured securely.
+            They can expose sensitive information and create
+            opportunities for unauthorized access.
+        </p>
+
+        <div class="content-box">
+            <h2>1. What are Security Misconfigurations?</h2>
+
+            <p>
+                Security misconfiguration is a vulnerability
+                caused by incorrect, incomplete or insecure
+                settings in an application, server, database
+                or network device.
+            </p>
+
+            <div class="example">
+                Example: A web server that displays private
+                directory contents to visitors because directory
+                listing has not been disabled.
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Common Security Misconfigurations</h2>
+
+            <ul>
+                <li><strong>Default Credentials:</strong> Using default usernames and passwords.</li>
+                <li><strong>Unnecessary Services:</strong> Keeping unused services enabled.</li>
+                <li><strong>Directory Listing:</strong> Allowing visitors to view files in server directories.</li>
+                <li><strong>Exposed Error Messages:</strong> Displaying sensitive technical details to users.</li>
+                <li><strong>Missing Security Headers:</strong> Not configuring important HTTP security headers.</li>
+                <li><strong>Outdated Software:</strong> Running software with known security weaknesses.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Risks of Misconfigurations</h2>
+
+            <ul>
+                <li>Exposure of confidential information.</li>
+                <li>Unauthorized access to systems.</li>
+                <li>Increased attack surface.</li>
+                <li>Possible compromise of applications and servers.</li>
+                <li>Loss of customer trust and reputation.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Prevention Methods</h2>
+
+            <ul>
+                <li>Change default usernames and passwords.</li>
+                <li>Disable unnecessary services and features.</li>
+                <li>Apply secure configuration settings.</li>
+                <li>Keep software and systems updated.</li>
+                <li>Disable unnecessary directory listings.</li>
+                <li>Configure appropriate HTTP security headers.</li>
+                <li>Regularly review and audit system configurations.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>5. Common Testing Tools</h2>
+
+            <ul>
+                <li><strong>Nmap:</strong> Helps identify open ports and network services.</li>
+                <li><strong>Nikto:</strong> Helps identify potential web server issues.</li>
+                <li><strong>OWASP ZAP:</strong> Helps identify web application security weaknesses.</li>
+                <li><strong>Burp Suite:</strong> Helps inspect web requests and responses.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>6. Ethical Considerations</h2>
+
+            <p>
+                Security configuration assessments should only
+                be conducted on systems you own or have explicit
+                permission to test. Never attempt to access
+                unauthorized systems or information.
+            </p>
+        </div>
+
+        <div class="next-section">
+
+            <h2>Ready to Apply What You've Learned?</h2>
+
+            <p>
+                You've completed the theory on security
+                misconfigurations. Now move to the guided
+                practice lab to identify configuration weaknesses
+                and understand how to fix them.
+            </p>
+
+            <a href="/labs/security-misconfigurations" class="button">
+                Start Practice Lab →
+            </a>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 CyberLab | Learn • Practice • Secure
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova Employee Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #eef2f7;
+    padding: 25px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.tag {
+    text-align: center;
+    color: #0891b2;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h1 {
+    text-align: center;
+    color: #172554;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #0891b2;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0e7490;
+}
+
+.result {
+    display: none;
+    padding: 17px;
+    border-radius: 9px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+    border: 2px solid #86efac;
+}
+
+.failed {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 2px solid #fca5a5;
+}
+
+.injection {
+    display: block;
+    background: #fef3c7;
+    color: #854d0e;
+    border: 2px solid #facc15;
+}
+
+#dashboard {
+    display: none;
+}
+
+.dashboard-header {
+    background: #172554;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+    margin-top: 0;
+}
+
+.dashboard-header p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.access-banner {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.injection-banner {
+    background: #fef3c7;
+    color: #854d0e;
+    border: 1px solid #facc15;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.info-box {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+}
+
+.info-box h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 0;
+}
+
+.info-box p {
+    font-size: 18px;
+    font-weight: bold;
+    color: #172554;
+    margin-bottom: 0;
+}
+
+.announcement {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 5px;
+    color: #1e40af;
+    line-height: 1.5;
+}
+
+.logout {
+    background: #dc2626;
+    margin-top: 20px;
+}
+
+.logout:hover {
+    background: #b91c1c;
+}
+
+.notice {
+    text-align: center;
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN PAGE -->
+
+    <div class="card" id="loginPage">
+
+        <div class="tag">CYBERLAB TRAINING SIMULATION</div>
+
+        <h1>TechNova Solutions</h1>
+
+        <p class="subtitle">Employee Login Portal</p>
+
+        <form id="loginForm">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <div id="result" class="result"></div>
+
+        <p class="notice">
+            Fictional local training application.
+        </p>
+
+    </div>
+
+
+    <!-- EMPLOYEE DASHBOARD -->
+
+    <div id="dashboard">
+
+        <div class="dashboard-header">
+
+            <h2>🏢 TechNova Employee Dashboard</h2>
+
+            <p>Welcome to your employee workspace.</p>
+
+            <p id="dashboardWelcome">Welcome, Admin!</p>
+
+        </div>
+
+        <div id="accessBanner" class="access-banner"></div>
+
+        <div class="card">
+
+            <h2>Employee Overview</h2>
+
+            <div class="dashboard-grid">
+
+                <div class="info-box">
+                    <h3>Employee Name</h3>
+                    <p>Alex Morgan</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Employee ID</h3>
+                    <p>TN-1024</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Department</h3>
+                    <p>IT Security</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Account Status</h3>
+                    <p style="color:#16a34a;">Active</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Attendance</h3>
+                    <p>Present</p>
+                </div>
+
+                <div class="info-box">
+                    <h3>Access Level</h3>
+                    <p>Employee</p>
+                </div>
+
+            </div>
+
+            <div class="announcement">
+
+                <strong>📢 Company Announcement</strong>
+
+                <br><br>
+
+                Welcome to TechNova Solutions! Please remember to
+                follow company information security policies and
+                protect your login credentials.
+
+            </div>
+
+            <button class="logout" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+        <p class="notice">
+            Fictional dashboard created for CyberLab practice.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const resultBox = document.getElementById("result");
+
+    resultBox.className = "result";
+    resultBox.style.display = "block";
+    resultBox.textContent = "Checking login...";
+
+    try {
+
+        const response = await fetch("/api/sql-login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (data.type === "normal") {
+
+            resultBox.classList.add("success");
+
+            resultBox.innerHTML =
+                "<strong>✅ LOGIN SUCCESSFUL!</strong><br>" +
+                "Welcome, Admin! Your credentials are correct.";
+
+            setTimeout(() => {
+                showDashboard("normal");
+            }, 1200);
+
+        }
+
+        else if (data.type === "sql_injection") {
+
+            resultBox.classList.add("injection");
+
+            resultBox.innerHTML =
+                "<strong>🎉 DAMN! YOU BYPASSED THE LOGIN!</strong><br><br>" +
+                "SQL INJECTION SUCCESSFUL!<br>" +
+                "Authentication was bypassed.";
+
+            setTimeout(() => {
+                showDashboard("injection");
+            }, 1500);
+
+        }
+
+        else {
+
+            resultBox.classList.add("failed");
+
+            resultBox.innerHTML =
+                "<strong>❌ LOGIN FAILED!</strong><br>" +
+                "Invalid username or password. Please try again.";
+
+        }
+
+    }
+
+    catch (error) {
+
+        resultBox.classList.add("failed");
+
+        resultBox.textContent = "Unable to connect to CyberLab.";
+
+    }
+
+});
+
+
+function showDashboard(method) {
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("dashboard").style.display = "block";
+
+    const banner = document.getElementById("accessBanner");
+
+    if (method === "injection") {
+
+        banner.className = "access-banner injection-banner";
+
+        banner.textContent =
+            "⚠️ ACCESS GRANTED THROUGH SQL INJECTION! " +
+            "Authentication was bypassed in this training simulation.";
+
+        document.getElementById("dashboardWelcome").textContent =
+            "Welcome, Admin! Access obtained through SQL injection simulation.";
+
+    }
+
+    else {
+
+        banner.className = "access-banner";
+
+        banner.textContent =
+            "✅ ACCESS GRANTED! You logged in using valid credentials.";
+
+        document.getElementById("dashboardWelcome").textContent =
+            "Welcome, Admin!";
+
+    }
+
+}
+
+
+function logout() {
+
+    document.getElementById("dashboard").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "block";
+
+    document.getElementById("loginForm").reset();
+
+    document.getElementById("result").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>

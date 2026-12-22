@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconnaissance | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #080f1f;
+            color: #e5e7eb;
+        }
+
+        nav {
+            background: #101a2e;
+            padding: 20px 8%;
+            border-bottom: 1px solid #263a59;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: #22d3ee;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 950px;
+            margin: 45px auto;
+        }
+
+        .module-label {
+            color: #22d3ee;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 35px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        .intro {
+            color: #aab7cc;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .content-box {
+            background: #111d33;
+            border: 1px solid #263a59;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #22d3ee;
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        p, li {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            background: #081528;
+            border-left: 4px solid #22d3ee;
+            padding: 16px;
+            margin-top: 15px;
+            color: #aab7cc;
+            line-height: 1.7;
+        }
+
+        .next-section {
+            text-align: center;
+            background: #11243a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 35px;
+        }
+
+        .next-section h2 {
+            margin-bottom: 12px;
+        }
+
+        .next-section p {
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #0891b2;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #06b6d4;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #22d3ee;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            border-top: 1px solid #263a59;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                width: 90%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">CyberLab</div>
+        <a href="/learn">Learning Hub</a>
+    </nav>
+
+    <div class="container">
+
+        <a href="/learn" class="back-link">← Back to Learning Hub</a>
+
+        <div class="module-label">MODULE 02 · THEORY</div>
+
+        <h1>Reconnaissance & Information Gathering</h1>
+
+        <p class="intro">
+            Reconnaissance is the first phase of web penetration testing.
+            It involves collecting information about a target to understand
+            its structure, technologies and possible security weaknesses.
+        </p>
+
+        <div class="content-box">
+            <h2>1. What is Reconnaissance?</h2>
+            <p>
+                Reconnaissance is the process of gathering information
+                about a target system before performing a security assessment.
+                It helps security professionals understand the target and
+                plan their testing activities.
+            </p>
+        </div>
+
+        <div class="content-box">
+            <h2>2. Types of Reconnaissance</h2>
+
+            <p><strong>Passive Reconnaissance:</strong></p>
+            <p>
+                Information is collected without directly interacting
+                with the target system.
+            </p>
+
+            <div class="example">
+                Example: Checking publicly available information,
+                websites and domain registration records.
+            </div>
+
+            <br>
+
+            <p><strong>Active Reconnaissance:</strong></p>
+            <p>
+                Information is collected by directly interacting with
+                the target system, with proper authorization.
+            </p>
+
+            <div class="example">
+                Example: Performing an approved network scan
+                in a controlled testing environment.
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>3. Information Collected</h2>
+            <ul>
+                <li>Domain and subdomain information.</li>
+                <li>IP addresses and network details.</li>
+                <li>Web server information.</li>
+                <li>Technologies used by a website.</li>
+                <li>Publicly available employee or organization information.</li>
+                <li>Possible entry points that need further assessment.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>4. Common Reconnaissance Tools</h2>
+            <ul>
+                <li><strong>WHOIS:</strong> Retrieves domain registration information.</li>
+                <li><strong>NSLookup:</strong> Helps find DNS records.</li>
+                <li><strong>WhatWeb:</strong> Identifies technologies used by websites.</li>
+                <li><strong>Nmap:</strong> Helps discover hosts and network services.</li>
+                <li><strong>Google Search:</strong> Helps locate publicly available information.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>5. What is OSINT?</h2>
+            <p>
+                OSINT stands for Open Source Intelligence.
+                It is the process of collecting and analysing information
+                from publicly available sources.
+            </p>
+            <div class="example">
+                Example: Using public websites, search engines and
+                domain records to understand an organization's
+                publicly visible digital presence.
+            </div>
+        </div>
+
+        <div class="content-box">
+            <h2>6. Why is Reconnaissance Important?</h2>
+            <ul>
+                <li>Helps understand the target environment.</li>
+                <li>Identifies potential security weaknesses.</li>
+                <li>Reduces unnecessary testing.</li>
+                <li>Helps plan the next testing phase.</li>
+                <li>Improves the effectiveness of security assessments.</li>
+            </ul>
+        </div>
+
+        <div class="content-box">
+            <h2>7. Ethical Considerations</h2>
+            <p>
+                Reconnaissance must always be performed within the
+                approved scope of a security assessment.
+                Never collect private information or scan systems
+                without proper authorization.
+            </p>
+        </div>
+
+        <div class="next-section">
+            <h2>Ready to Apply What You've Learned?</h2>
+
+            <p>
+                Now that you've understood reconnaissance,
+                move to the guided practice exercise and test
+                your knowledge in a simulated environment.
+            </p>
+
+            <a href="/labs/reconnaissance" class="button">
+                Start Practice Lab →
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 CyberLab | Learn • Practice • Secure
+    </footer>
+
+</body>
+</html>

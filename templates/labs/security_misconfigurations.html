@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Misconfigurations Lab | CyberLab</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080f1e;
+    color: #e2e8f0;
+}
+
+header {
+    background: #101e34;
+    padding: 22px 35px;
+    border-bottom: 1px solid #263b56;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 23px;
+}
+
+header p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* MAIN LAYOUT */
+
+.main {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+    padding: 22px;
+    max-width: 1500px;
+    margin: auto;
+    align-items: start;
+}
+
+/* FIXED WEBSITE PANEL */
+
+.website-panel {
+    position: fixed;
+    top: 115px;
+    left: max(22px, calc((100vw - 1456px) / 2));
+    width: calc((100vw - 64px) * 0.55);
+    height: calc(100vh - 137px);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.website-panel h2 {
+    flex-shrink: 0;
+}
+
+/* RIGHT INSTRUCTIONS PANEL */
+
+.main > .panel:last-child {
+    grid-column: 2;
+    height: calc(100vh - 137px);
+    overflow-y: auto;
+    min-width: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #0b1628;
+}
+
+.panel {
+    background: #111e32;
+    border: 1px solid #263b56;
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.panel h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.website {
+    background: white;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+}
+
+.mission {
+    display: none;
+}
+
+.mission.active {
+    display: block;
+}
+
+.badge {
+    display: inline-block;
+    background: #153b59;
+    color: #7dd3fc;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+h3 {
+    color: #f8fafc;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.steps {
+    background: #0b1628;
+    border: 1px solid #263b56;
+    border-radius: 7px;
+    padding: 15px 18px;
+    margin: 15px 0;
+}
+
+.steps h4 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.steps ol {
+    padding-left: 20px;
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.info-box {
+    background: #102a43;
+    border-left: 3px solid #38bdf8;
+    padding: 13px;
+    margin: 15px 0;
+    border-radius: 5px;
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.warning-box {
+    background: #422006;
+    border-left: 3px solid #f59e0b;
+    padding: 13px;
+    margin: 15px 0;
+    border-radius: 5px;
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: #0b1628;
+    color: white;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+    margin: 5px 3px 5px 0;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #0284c7;
+    color: white;
+}
+
+.secondary {
+    background: #334155;
+    color: white;
+}
+
+.success-btn {
+    background: #15803d;
+    color: white;
+}
+
+.copy-btn {
+    background: #0369a1;
+    color: white;
+    padding: 8px 13px;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.feedback {
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+}
+
+.correct {
+    display: block;
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.incorrect {
+    display: block;
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.progress-box {
+    margin-bottom: 20px;
+    padding: 13px;
+    background: #0b1628;
+    border-radius: 7px;
+}
+
+.progress-text {
+    color: #cbd5e1;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #06b6d4;
+    transition: width .3s;
+}
+
+.navigation {
+    margin-top: 22px;
+    border-top: 1px solid #263b56;
+    padding-top: 15px;
+}
+
+.hint {
+    color: #facc15;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+    display: none;
+}
+
+.answer {
+    display: none;
+    background: #172554;
+    color: #bfdbfe;
+    padding: 12px;
+    border-radius: 5px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.explanation-card {
+    background: #0b1628;
+    border: 1px solid #263b56;
+    border-radius: 7px;
+    padding: 14px;
+    margin: 13px 0;
+}
+
+.explanation-card h4 {
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.explanation-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.completion {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.88);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.completion-card {
+    background: #14243a;
+    padding: 30px;
+    border-radius: 12px;
+    width: 95%;
+    max-width: 600px;
+    border: 1px solid #38bdf8;
+    text-align: center;
+    margin: auto;
+}
+
+.completion-card h2 {
+    color: #4ade80;
+    margin-bottom: 12px;
+}
+
+.completion-card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.result-stat {
+    background: #0b1628;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 18px 0;
+}
+
+.result-stat strong {
+    color: #38bdf8;
+    font-size: 28px;
+}
+
+.result-list {
+    text-align: left;
+    line-height: 2.2;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 15px 0;
+    padding-left: 20px;
+}
+
+/* MOBILE LAYOUT */
+
+@media(max-width:850px) {
+
+    .main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .website-panel {
+        position: static;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    .website {
+        height: 550px;
+        min-height: 550px;
+        flex: none;
+    }
+
+    .main > .panel:last-child {
+        height: auto;
+        overflow-y: visible;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CyberLab | Security Misconfigurations</h1>
+    <p>Interactive Web Application Security Training</p>
+</header>
+
+<div class="main">
+
+    <!-- WEBSITE PANEL -->
+
+    <section class="panel website-panel">
+
+        <h2>Live Practice Website</h2>
+
+        <div class="website">
+            <iframe id="demoFrame"
+                    title="TechNova Training Website">
+            </iframe>
+        </div>
+
+    </section>
+
+
+    <!-- INSTRUCTIONS PANEL -->
+
+    <section class="panel">
+
+        <h2>Mission Instructions</h2>
+
+        <div class="progress-box">
+
+            <div class="progress-text" id="progressText">
+                Completed Missions: 0 / 4
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+        </div>
+
+
+        <!-- MISSION 1 -->
+
+        <div class="mission active" id="mission1">
+
+            <span class="badge">MISSION 1</span>
+
+            <h3>Default Credentials</h3>
+
+            <p class="description">
+                Websites sometimes retain default usernames and
+                passwords instead of changing them during setup.
+                This can allow unauthorized users to access
+                administrative areas.
+            </p>
+
+            <div class="steps">
+
+                <h4>Follow These Steps</h4>
+
+                <ol>
+                    <li>Open the Admin Portal on the left.</li>
+                    <li>You will see an administrator login page.</li>
+                    <li>Enter the following credentials:</li>
+                    <li><strong>Username:</strong> admin</li>
+                    <li><strong>Password:</strong> admin</li>
+                    <li>Click Login.</li>
+                    <li>Observe the administrator dashboard.</li>
+                    <li>Identify why access was granted.</li>
+                </ol>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Observation:</strong>
+                The website accepts the original default
+                username and password without requiring
+                them to be changed.
+            </div>
+
+            <p class="description">
+                <strong>Question:</strong> What security
+                misconfiguration allowed access to the admin panel?
+            </p>
+
+            <input id="answer1" placeholder="Enter your answer">
+
+            <button class="primary" onclick="checkAnswer(1)">
+                Submit Answer
+            </button>
+
+            <button class="secondary" onclick="showHint(1)">
+                Hint
+            </button>
+
+            <button class="secondary" id="retry1"
+                    onclick="retryAnswer(1)" style="display:none;">
+                Try Again
+            </button>
+
+            <div class="feedback" id="feedback1"></div>
+
+            <div class="hint" id="hint1">
+                Hint: The website is still using its original
+                username and password.
+            </div>
+
+            <div class="answer" id="solution1">
+
+                <strong>Answer:</strong> Default Credentials.
+
+                <br><br>
+
+                <strong>Explanation:</strong>
+                Default credentials are usernames and passwords
+                supplied during initial installation. They should
+                be changed before a system is put into use.
+
+                Leaving them unchanged can allow unauthorized
+                access to administrative areas.
+            </div>
+
+        </div>
+
+
+        <!-- MISSION 2 -->
+
+        <div class="mission" id="mission2">
+
+            <span class="badge">MISSION 2</span>
+
+            <h3>Directory Listing & Restricted Files</h3>
+
+            <p class="description">
+                Web servers sometimes display the contents of
+                directories to visitors. This can expose files
+                that were never intended to be publicly visible.
+            </p>
+
+            <div class="steps">
+
+                <h4>Follow These Steps</h4>
+
+                <ol>
+                    <li>Open Public Files on the left.</li>
+                    <li>Observe the four files in the directory.</li>
+                    <li>Open company_profile.txt.</li>
+                    <li>Read its sample content.</li>
+                    <li>Return to the directory.</li>
+                    <li>Open services_info.txt.</li>
+                    <li>Notice that these two files are publicly accessible.</li>
+                    <li>Now click employee_records.txt.</li>
+                    <li>Notice that authentication is required.</li>
+                    <li>Use the credentials provided below to authenticate.</li>
+                    <li>Observe the protected file content.</li>
+                    <li>Return to the directory and click admin_credentials.txt.</li>
+                    <li>Authenticate again to access the second restricted file.</li>
+                </ol>
+
+            </div>
+
+            <div class="info-box">
+
+                <strong>Restricted File Credentials:</strong>
+
+                <p style="margin-top:10px;">
+                    Username: <strong>admin</strong>
+                </p>
+
+                <button class="copy-btn" onclick="copyUsername()">
+                    Copy Username
+                </button>
+
+                <p style="margin-top:12px;">
+                    Password: <strong>TechNova@Secure#2026</strong>
+                </p>
+
+                <button class="copy-btn" onclick="copyPassword()">
+                    Copy Password
+                </button>
+
+                <span id="credentialCopyMessage"
+                      style="display:block;margin-top:10px;color:#86efac;">
+                </span>
+
+            </div>
+
+            <div class="warning-box">
+                The restricted files contain fictional training
+                information only. No real employee information
+                or production credentials are used.
+            </div>
+
+            <p class="description">
+                <strong>Question:</strong> What security
+                misconfiguration allows visitors to view the
+                contents of a web directory?
+            </p>
+
+            <input id="answer2" placeholder="Enter your answer">
+
+            <button class="primary" onclick="checkAnswer(2)">
+                Submit Answer
+            </button>
+
+            <button class="secondary" onclick="showHint(2)">
+                Hint
+            </button>
+
+            <button class="secondary" id="retry2"
+                    onclick="retryAnswer(2)" style="display:none;">
+                Try Again
+            </button>
+
+            <div class="feedback" id="feedback2"></div>
+
+            <div class="hint" id="hint2">
+                Hint: It happens when directory indexing is
+                enabled on a web server.
+            </div>
+
+            <div class="answer" id="solution2">
+
+                <strong>Answer:</strong> Directory Listing.
+
+                <br><br>
+
+                <strong>Explanation:</strong>
+                Directory listing allows visitors to see the
+                files and folders stored inside a web directory.
+
+                <br><br>
+
+                It can expose sensitive files, backups,
+                configuration files and other information.
+
+                <br><br>
+
+                <strong>Prevention:</strong>
+                Disable unnecessary directory indexing and
+                enforce authentication and authorization
+                for restricted files.
+            </div>
+
+        </div>
+
+
+        <!-- MISSION 3 -->
+
+        <div class="mission" id="mission3">
+
+            <span class="badge">MISSION 3</span>
+
+            <h3>Exposed Error Messages</h3>
+
+            <p class="description">
+                Detailed error messages can expose sensitive
+                technical information. Such information should
+                not be displayed to ordinary website visitors.
+            </p>
+
+            <div class="steps">
+
+                <h4>Follow These Steps</h4>
+
+                <ol>
+                    <li>Click the Error Test link on the left.</li>
+                    <li>Read the displayed error message.</li>
+                    <li>Observe the database name.</li>
+                    <li>Look at the internal file path.</li>
+                    <li>Notice the framework information.</li>
+                    <li>Identify why exposing these details is risky.</li>
+                </ol>
+
+            </div>
+
+            <div class="info-box">
+                <strong>Observation:</strong>
+                The error message reveals the database name,
+                internal server path, framework and error code.
+            </div>
+
+            <p class="description">
+                <strong>Question:</strong> What security issue
+                occurs when a website displays internal technical
+                details through its error messages?
+            </p>
+
+            <input id="answer3" placeholder="Enter your answer">
+
+            <button class="primary" onclick="checkAnswer(3)">
+                Submit Answer
+            </button>
+
+            <button class="secondary" onclick="showHint(3)">
+                Hint
+            </button>
+
+            <button class="secondary" id="retry3"
+                    onclick="retryAnswer(3)" style="display:none;">
+                Try Again
+            </button>
+
+            <div class="feedback" id="feedback3"></div>
+
+            <div class="hint" id="hint3">
+                Hint: The website is revealing information that
+                should remain internal.
+            </div>
+
+            <div class="answer" id="solution3">
+
+                <strong>Answer:</strong> Information Disclosure
+                / Exposed Error Messages.
+
+                <br><br>
+
+                <strong>Explanation:</strong>
+                Detailed errors can expose database names,
+                internal file paths, framework versions and
+                configuration details.
+
+                <br><br>
+
+                Attackers may use these details to understand
+                the application's internal structure and
+                identify possible weaknesses.
+
+                <br><br>
+
+                <strong>Prevention:</strong>
+                Display generic error messages to visitors
+                and store detailed technical errors securely
+                in server-side logs.
+            </div>
+
+        </div>
+
+
+        <!-- MISSION 4 -->
+
+        <div class="mission" id="mission4">
+
+            <span class="badge">MISSION 4</span>
+
+            <h3>Missing Security Headers</h3>
+
+            <p class="description">
+                HTTP security headers are instructions sent
+                by a web server to a browser. They help the
+                browser handle website content more securely.
+            </p>
+
+            <div class="steps">
+
+                <h4>Follow These Steps</h4>
+
+                <ol>
+                    <li>Open Security Headers on the left.</li>
+                    <li>Review the HTTP security header report.</li>
+                    <li>Identify the three headers marked MISSING.</li>
+                    <li>Read the explanations below.</li>
+                    <li>Understand what each header protects against.</li>
+                    <li>Identify the overall security misconfiguration.</li>
+                </ol>
+
+            </div>
+
+            <div class="explanation-card">
+
+                <h4>1. X-Frame-Options</h4>
+
+                <p>
+                    <strong>Meaning:</strong>
+                    This header controls whether another website
+                    can display your website inside a frame
+                    or iframe.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Why is it important?</strong>
+                    It helps protect websites against clickjacking.
+                    Clickjacking occurs when a user is tricked into
+                    clicking something different from what they
+                    believe they are clicking.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>What can happen if missing?</strong>
+                    An attacker may attempt to embed the website
+                    inside a malicious page and trick users
+                    into performing unintended actions.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Recommended fix:</strong>
+                    Configure X-Frame-Options with DENY or
+                    SAMEORIGIN, depending on the application's
+                    requirements. A suitable CSP frame-ancestors
+                    policy can also be used.
+                </p>
+
+            </div>
+
+
+            <div class="explanation-card">
+
+                <h4>2. Content-Security-Policy (CSP)</h4>
+
+                <p>
+                    <strong>Meaning:</strong>
+                    CSP controls which sources of scripts,
+                    images, styles and other resources a browser
+                    is allowed to load.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Why is it important?</strong>
+                    It provides an additional layer of protection
+                    against certain Cross-Site Scripting (XSS)
+                    attacks and unwanted content loading.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>What can happen if missing?</strong>
+                    The browser does not have this additional
+                    policy to restrict resource loading.
+                    Certain injected scripts may therefore
+                    be harder to contain.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Recommended fix:</strong>
+                    Configure an appropriate Content-Security-Policy
+                    that allows only trusted sources. Avoid
+                    unnecessarily permissive policies.
+                </p>
+
+            </div>
+
+
+            <div class="explanation-card">
+
+                <h4>3. X-Content-Type-Options</h4>
+
+                <p>
+                    <strong>Meaning:</strong>
+                    This header tells browsers not to guess
+                    the content type of a resource.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Why is it important?</strong>
+                    It helps prevent MIME-type sniffing, where
+                    a browser attempts to interpret content
+                    differently from the declared content type.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>What can happen if missing?</strong>
+                    In certain situations, browsers may interpret
+                    incorrectly served content in an unexpected
+                    way, increasing security risks.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>Recommended fix:</strong>
+                    Configure the header as:
+                    <strong>X-Content-Type-Options: nosniff</strong>
+                </p>
+
+            </div>
+
+
+            <div class="warning-box">
+
+                <strong>Important:</strong>
+                Missing headers do not automatically mean
+                that a website is compromised. They indicate
+                that additional browser-level security
+                protections have not been configured.
+
+            </div>
+
+
+            <div class="info-box">
+
+                <strong>Overall observation:</strong><br>
+                TechNova is missing three important HTTP
+                security headers. Administrators should
+                configure appropriate headers as part of
+                secure web application configuration.
+
+            </div>
+
+
+            <p class="description">
+                <strong>Question:</strong> What security
+                misconfiguration is demonstrated when important
+                HTTP security headers are not configured?
+            </p>
+
+            <input id="answer4" placeholder="Enter your answer">
+
+            <button class="primary" onclick="checkAnswer(4)">
+                Submit Answer
+            </button>
+
+            <button class="secondary" onclick="showHint(4)">
+                Hint
+            </button>
+
+            <button class="secondary" id="retry4"
+                    onclick="retryAnswer(4)" style="display:none;">
+                Try Again
+            </button>
+
+            <div class="feedback" id="feedback4"></div>
+
+            <div class="hint" id="hint4">
+                Hint: Look at the three missing entries in
+                the HTTP security header report.
+            </div>
+
+            <div class="answer" id="solution4">
+
+                <strong>Answer:</strong> Missing Security Headers.
+
+                <br><br>
+
+                <strong>Explanation:</strong>
+                Security headers provide additional browser-level
+                protection. Missing or incorrectly configured
+                headers can increase the risk of clickjacking,
+                certain XSS-related issues and MIME-type sniffing.
+
+                <br><br>
+
+                Administrators should configure appropriate
+                HTTP security headers and regularly review
+                their security settings.
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <button class="secondary"
+                    id="previousBtn"
+                    onclick="previousMission()"
+                    disabled>
+                Previous Mission
+            </button>
+
+            <button class="primary"
+                    id="nextBtn"
+                    onclick="nextMission()"
+                    disabled>
+                Next Mission
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- COMPLETION SCREEN -->
+
+<div class="completion" id="completionPopup">
+
+    <div class="completion-card">
+
+        <h2>Lab Completed Successfully!</h2>
+
+        <p>
+            Congratulations! You have completed all four
+            Security Misconfigurations missions.
+        </p>
+
+        <div class="result-stat">
+
+            <strong id="scoreDisplay">4 / 4</strong>
+
+            <p>Completed Missions</p>
+
+            <p id="percentageDisplay">100% Completion</p>
+
+        </div>
+
+        <h3>Concepts You Practised</h3>
+
+        <ul class="result-list">
+
+            <li>Identifying Default Credentials</li>
+
+            <li>Understanding Directory Listing and File Access</li>
+
+            <li>Identifying Information Disclosure</li>
+
+            <li>Understanding Missing HTTP Security Headers</li>
+
+        </ul>
+
+        <div class="info-box">
+
+            You have successfully explored four common
+            security misconfigurations and learned how
+            administrators can prevent them.
+
+        </div>
+
+        <button class="primary" onclick="retakeLab()">
+            Retake Lab
+        </button>
+
+        <button class="secondary" onclick="returnToTheory()">
+            Return to Theory
+        </button>
+
+        <button class="success-btn" onclick="continueToQuiz()">
+            Continue to Quiz
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ======================================
+// MISSION VARIABLES
+// ======================================
+
+let currentMission = 1;
+
+const totalMissions = 4;
+
+let completed = [false, false, false, false];
+
+let attempts = [0, 0, 0, 0];
+
+
+// ======================================
+// DEMO WEBSITE PAGES
+// ======================================
+
+const websitePages = {
+
+home: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <div style="background:#102b49;color:white;padding:20px;">
+        <h2 style="color:white;">TechNova Solutions</h2>
+        <p style="margin-top:7px;color:#dbeafe;">
+            Corporate Website
+        </p>
+    </div>
+
+    <h2 style="margin-top:25px;color:#243247;">
+        Welcome to TechNova
+    </h2>
+
+    <p style="margin-top:10px;">
+        Welcome to the fictional TechNova Solutions
+        training website.
+    </p>
+
+    <div style="margin-top:25px;line-height:2.8;">
+
+        <a href="#"
+           onclick="parent.postMessage({type:'cyberlab-page',page:'admin'},'*');return false;">
+           Admin Portal
+        </a>
+
+        <br>
+
+        <a href="#"
+           onclick="parent.postMessage({type:'cyberlab-page',page:'files'},'*');return false;">
+           Public Files
+        </a>
+
+        <br>
+
+        <a href="#"
+           onclick="parent.postMessage({type:'cyberlab-page',page:'error'},'*');return false;">
+           Error Test
+        </a>
+
+        <br>
+
+        <a href="#"
+           onclick="parent.postMessage({type:'cyberlab-page',page:'headers'},'*');return false;">
+           Security Headers
+        </a>
+
+    </div>
+
+    <hr style="margin-top:30px;">
+
+    <p style="margin-top:15px;color:#64748b;font-size:12px;">
+        TechNova Solutions | CyberLab Training Environment
+    </p>
+
+</div>
+`,
+
+admin: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <h2 style="color:#243247;">Administrator Login</h2>
+
+    <p style="margin-top:15px;">
+        Enter your administrator credentials.
+    </p>
+
+    <form id="loginForm" style="margin-top:25px;max-width:350px;">
+
+        <label>Username</label>
+
+        <input
+            name="username"
+            type="text"
+            required
+            style="width:100%;padding:11px;margin:8px 0 18px;border:1px solid #cbd5e1;border-radius:5px;">
+
+        <label>Password</label>
+
+        <input
+            name="password"
+            type="password"
+            required
+            style="width:100%;padding:11px;margin:8px 0 18px;border:1px solid #cbd5e1;border-radius:5px;">
+
+        <button
+            type="submit"
+            style="padding:11px 18px;background:#0284c7;color:white;border:none;border-radius:5px;">
+            Login
+        </button>
+
+    </form>
+
+    <div id="loginMessage"
+         style="margin-top:18px;color:#b91c1c;">
+    </div>
+
+    <button
+        onclick="parent.postMessage({type:'cyberlab-page',page:'home'},'*');return false;"
+        style="margin-top:25px;padding:10px;">
+        Back to Home
+    </button>
+
+</div>
+`,
+
+adminDashboard: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <h2 style="color:#15803d;">
+        Administrator Dashboard
+    </h2>
+
+    <div style="background:#dcfce7;padding:18px;margin-top:20px;">
+
+        <strong>Login Status:</strong> Successful
+
+        <br><br>
+
+        <strong>Account:</strong> Administrator
+
+        <br><br>
+
+        <strong>Access Level:</strong> Full Administrative Access
+
+        <br><br>
+
+        <strong>Server Status:</strong> Online
+
+    </div>
+
+    <p style="margin-top:20px;color:#b91c1c;">
+        Security Observation: The default credentials
+        allowed access to the administrator account.
+    </p>
+
+    <button
+        onclick="parent.postMessage({type:'cyberlab-page',page:'home'},'*');return false;"
+        style="margin-top:20px;padding:10px;">
+        Back to Home
+    </button>
+
+</div>
+`,
+
+files: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <h2 style="color:#243247;">Index of /public-files/</h2>
+
+    <p style="margin-top:10px;color:#64748b;">
+        Directory contents:
+    </p>
+
+    <hr style="margin:15px 0;">
+
+    <ul style="line-height:2.8;padding-left:25px;">
+
+        <li>
+            <a href="#"
+               onclick="parent.postMessage({type:'cyberlab-file',file:'company_profile.txt'},'*');return false;">
+               company_profile.txt
+            </a>
+            <span style="color:green;font-size:12px;">(PUBLIC)</span>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="parent.postMessage({type:'cyberlab-file',file:'services_info.txt'},'*');return false;">
+               services_info.txt
+            </a>
+            <span style="color:green;font-size:12px;">(PUBLIC)</span>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="parent.postMessage({type:'cyberlab-file',file:'employee_records.txt'},'*');return false;">
+               employee_records.txt
+            </a>
+            <span style="color:#b91c1c;font-size:12px;">(RESTRICTED)</span>
+        </li>
+
+        <li>
+            <a href="#"
+               onclick="parent.postMessage({type:'cyberlab-file',file:'admin_credentials.txt'},'*');return false;">
+               admin_credentials.txt
+            </a>
+            <span style="color:#b91c1c;font-size:12px;">(RESTRICTED)</span>
+        </li>
+
+    </ul>
+
+    <p style="margin-top:25px;color:#b91c1c;">
+        Directory listing is enabled in this training demonstration.
+    </p>
+
+    <button
+        onclick="parent.postMessage({type:'cyberlab-page',page:'home'},'*');return false;"
+        style="margin-top:20px;padding:10px;">
+        Back to Home
+    </button>
+
+</div>
+`,
+
+fileAccessLogin: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <h2 style="color:#b91c1c;">Authentication Required</h2>
+
+    <p style="margin-top:15px;">
+        This file contains restricted information.
+        Please authenticate to continue.
+    </p>
+
+    <form id="fileLoginForm" style="margin-top:25px;max-width:350px;">
+
+        <label>Username</label>
+
+        <input
+            name="username"
+            type="text"
+            required
+            style="width:100%;padding:11px;margin:8px 0 18px;border:1px solid #cbd5e1;border-radius:5px;">
+
+        <label>Password</label>
+
+        <input
+            name="password"
+            type="password"
+            required
+            style="width:100%;padding:11px;margin:8px 0 18px;border:1px solid #cbd5e1;border-radius:5px;">
+
+        <button
+            type="submit"
+            style="padding:11px 18px;background:#0284c7;color:white;border:none;border-radius:5px;">
+            Authenticate
+        </button>
+
+    </form>
+
+    <div id="fileLoginMessage"
+         style="margin-top:15px;color:#b91c1c;">
+    </div>
+
+    <button
+        onclick="parent.postMessage({type:'cyberlab-page',page:'files'},'*');return false;"
+        style="margin-top:20px;padding:10px;">
+        Back to Directory
+    </button>
+
+</div>
+`,
+
+error: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <h2 style="color:#b91c1c;">Application Error</h2>
+
+    <div style="background:#fee2e2;padding:18px;margin-top:20px;">
+
+        <strong>Database Connection Error</strong>
+
+        <p style="margin-top:15px;">
+            Database: technova_training_db
+        </p>
+
+        <p style="margin-top:10px;">
+            Internal Path:
+            /var/www/technova/config/database.py
+        </p>
+
+        <p style="margin-top:10px;">
+            Framework: DemoFramework 2.4
+        </p>
+
+        <p style="margin-top:10px;">
+            Error Code: DB_CONNECTION_FAILURE
+        </p>
+
+    </div>
+
+    <p style="margin-top:20px;color:#b91c1c;">
+        Internal technical details are exposed in this
+        fictional error demonstration.
+    </p>
+
+    <button
+        onclick="parent.postMessage({type:'cyberlab-page',page:'home'},'*');return false;"
+        style="margin-top:20px;padding:10px;">
+        Back to Home
+    </button>
+
+</div>
+`,
+
+headers: `
+<div style="font-family:Arial;padding:25px;color:#243247;">
+
+    <h2 style="color:#243247;">
+        HTTP Security Header Report
+    </h2>
+
+    <p style="margin-top:15px;">
+        Fictional TechNova response header inspection.
+    </p>
+
+    <div style="background:#f1f5f9;padding:18px;margin-top:20px;">
+
+        <p style="color:green;margin-bottom:12px;">
+            ✓ Content-Type: text/html
+        </p>
+
+        <p style="color:green;margin-bottom:12px;">
+            ✓ Strict-Transport-Security: max-age=31536000
+        </p>
+
+        <p style="color:#b91c1c;margin-bottom:12px;">
+            ✗ X-Frame-Options: MISSING
+        </p>
+
+        <p style="color:#b91c1c;margin-bottom:12px;">
+            ✗ Content-Security-Policy: MISSING
+        </p>
+
+        <p style="color:#b91c1c;margin-bottom:12px;">
+            ✗ X-Content-Type-Options: MISSING
+        </p>
+
+    </div>
+
+    <button
+        onclick="parent.postMessage({type:'cyberlab-page',page:'home'},'*');return false;"
+        style="margin-top:20px;padding:10px;">
+        Back to Home
+    </button>
+
+</div>
+`
+
+};
+
+
+// ======================================
+// FILE CONTENT
+// ======================================
+
+const fileDescriptions = {
+
+    "company_profile.txt": `
+        <h3>TechNova Company Profile</h3>
+
+        <p><strong>Company:</strong> TechNova Solutions</p>
+        <p><strong>Industry:</strong> Information Technology</p>
+        <p><strong>Founded:</strong> 2015</p>
+        <p><strong>Location:</strong> Mumbai, India</p>
+        <p><strong>Website:</strong> www.technova.example</p>
+
+        <br>
+
+        <p>This is general company information intended
+        for public visitors.</p>
+    `,
+
+    "services_info.txt": `
+        <h3>Our Services</h3>
+
+        <p>TechNova provides the following services:</p>
+
+        <ul style="line-height:2;padding-left:20px;">
+            <li>Web Application Development</li>
+            <li>Cloud Solutions</li>
+            <li>IT Consulting</li>
+            <li>Cybersecurity Services</li>
+        </ul>
+
+        <br>
+
+        <p>This information is intended for public access.</p>
+    `,
+
+    "employee_records.txt": `
+        <h3>Employee Records (Training Data)</h3>
+
+        <table border="1" cellpadding="9"
+               style="border-collapse:collapse;width:100%;">
+
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+            </tr>
+
+            <tr>
+                <td>EMP001</td>
+                <td>Alex Morgan</td>
+                <td>IT</td>
+            </tr>
+
+            <tr>
+                <td>EMP002</td>
+                <td>Jordan Lee</td>
+                <td>Finance</td>
+            </tr>
+
+        </table>
+
+        <br>
+
+        <p style="color:green;">
+            Authentication successful. Restricted file accessed.
+        </p>
+    `,
+
+    "admin_credentials.txt": `
+        <h3>Administrator Account Information</h3>
+
+        <p><strong>Account:</strong> Training Administrator</p>
+
+        <p><strong>Role:</strong> System Administrator</p>
+
+        <p><strong>Access Level:</strong> Full Administrative Access</p>
+
+        <br>
+
+        <p style="color:green;">
+            Authentication successful. Restricted file accessed.
+        </p>
+
+        <br>
+
+        <p style="color:#b91c1c;">
+            This is fictional demonstration information.
+            No actual passwords or production credentials are stored here.
+        </p>
+    `
+
+};
+
+
+// ======================================
+// IFRAME FUNCTIONS
+// ======================================
+
+function renderWebsitePage(page) {
+
+    const frame = document.getElementById("demoFrame");
+
+    const doc = frame.contentDocument;
+
+    if (!doc) return;
+
+    doc.body.innerHTML =
+        websitePages[page] || websitePages.home;
+
+}
+
+
+function loadWebsite() {
+
+    const frame = document.getElementById("demoFrame");
+
+    frame.srcdoc = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+
+            <style>
+                body {
+                    margin: 0;
+                    background: white;
+                }
+
+                a {
+                    color: #0369a1;
+                }
+
+                button {
+                    cursor: pointer;
+                }
+            </style>
+        </head>
+
+        <body></body>
+        </html>
+    `;
+
+    frame.addEventListener("load", function() {
+        renderWebsitePage("home");
+    });
+
+}
+
+
+// ======================================
+// FILE PREVIEW
+// ======================================
+
+function showFile(file) {
+
+    if (!fileDescriptions[file]) return;
+
+    const frame = document.getElementById("demoFrame");
+
+    const doc = frame.contentDocument;
+
+    doc.body.innerHTML = `
+
+        <div style="font-family:Arial;padding:25px;color:#243247;">
+
+            <h2 style="color:#243247;">File Preview</h2>
+
+            <div style="background:#f1f5f9;padding:20px;margin-top:20px;">
+
+                <strong>File:</strong> ${file}
+
+                <hr style="margin:15px 0;">
+
+                ${fileDescriptions[file]}
+
+            </div>
+
+            <button
+                onclick="parent.postMessage({type:'cyberlab-page',page:'files'},'*');return false;"
+                style="margin-top:20px;padding:10px;">
+                Back to Directory
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+// ======================================
+// AUTHENTICATION
+// ======================================
+
+// Mission 1: Default credentials demonstration
+
+function authenticateAdminPortal(username, password) {
+
+    return username === "admin" && password === "admin";
+
+}
+
+
+// Mission 2: Separate restricted-file credentials
+
+function authenticateRestrictedFile(username, password) {
+
+    return username === "admin" &&
+           password === "TechNova@Secure#2026";
+
+}
+
+
+// ======================================
+// HANDLE IFRAME MESSAGES
+// ======================================
+
+window.addEventListener("message", function(event) {
+
+    const data = event.data;
+
+    if (!data || typeof data !== "object") return;
+
+
+    if (data.type === "cyberlab-page") {
+
+        if (websitePages[data.page]) {
+            renderWebsitePage(data.page);
+        }
+
+    }
+
+
+    // MISSION 1 LOGIN
+
+    if (data.type === "cyberlab-login") {
+
+        if (authenticateAdminPortal(
+            String(data.username || "").trim(),
+            String(data.password || "")
+        )) {
+
+            renderWebsitePage("adminDashboard");
+
+        } else {
+
+            const doc =
+                document.getElementById("demoFrame").contentDocument;
+
+            const message = doc.getElementById("loginMessage");
+
+            if (message) {
+                message.innerText =
+                    "Invalid username or password. Please try again.";
+            }
+
+        }
+
+    }
+
+
+    // MISSION 2 FILE SELECTION
+
+    if (data.type === "cyberlab-file") {
+
+        const file = data.file;
+
+        if (!fileDescriptions[file]) return;
+
+        const restrictedFiles = [
+            "employee_records.txt",
+            "admin_credentials.txt"
+        ];
+
+        if (restrictedFiles.includes(file)) {
+
+            // Every restricted file requires a fresh login.
+
+            window.currentRestrictedFile = file;
+
+            renderWebsitePage("fileAccessLogin");
+
+        } else {
+
+            showFile(file);
+
+        }
+
+    }
+
+
+    // MISSION 2 RESTRICTED FILE LOGIN
+
+    if (data.type === "cyberlab-file-login") {
+
+        if (authenticateRestrictedFile(
+            String(data.username || "").trim(),
+            String(data.password || "")
+        )) {
+
+            const selectedFile = window.currentRestrictedFile;
+
+            window.currentRestrictedFile = null;
+
+            showFile(selectedFile);
+
+        } else {
+
+            const doc =
+                document.getElementById("demoFrame").contentDocument;
+
+            const message =
+                doc.getElementById("fileLoginMessage");
+
+            if (message) {
+                message.innerText =
+                    "Invalid credentials. Please try again.";
+            }
+
+        }
+
+    }
+
+});
+
+
+// ======================================
+// IFRAME FORM SUBMISSION
+// ======================================
+
+document.getElementById("demoFrame").addEventListener("load", function() {
+
+    const doc = this.contentDocument;
+
+    if (!doc) return;
+
+    doc.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const form = event.target;
+
+        const username = form.querySelector(
+            '[name="username"]'
+        ).value;
+
+        const password = form.querySelector(
+            '[name="password"]'
+        ).value;
+
+        if (form.id === "loginForm") {
+
+            window.postMessage({
+                type: "cyberlab-login",
+                username: username,
+                password: password
+            }, "*");
+
+        }
+
+        if (form.id === "fileLoginForm") {
+
+            window.postMessage({
+                type: "cyberlab-file-login",
+                username: username,
+                password: password
+            }, "*");
+
+        }
+
+    });
+
+});
+
+
+// ======================================
+// COPY CREDENTIALS
+// ======================================
+
+async function copyCredential(value, label) {
+
+    const message =
+        document.getElementById("credentialCopyMessage");
+
+    try {
+
+        await navigator.clipboard.writeText(value);
+
+        message.innerText = label + " copied successfully!";
+
+    } catch (error) {
+
+        const temporaryInput =
+            document.createElement("textarea");
+
+        temporaryInput.value = value;
+
+        document.body.appendChild(temporaryInput);
+
+        temporaryInput.select();
+
+        document.execCommand("copy");
+
+        temporaryInput.remove();
+
+        message.innerText = label + " copied successfully!";
+
+    }
+
+}
+
+
+function copyUsername() {
+
+    copyCredential("admin", "Username");
+
+}
+
+
+function copyPassword() {
+
+    copyCredential("TechNova@Secure#2026", "Password");
+
+}
+
+
+// ======================================
+// ANSWER VALIDATION
+// ======================================
+
+const answers = {
+
+    1: [
+        "default credentials",
+        "default username and password",
+        "default username password",
+        "unchanged default credentials"
+    ],
+
+    2: [
+        "directory listing",
+        "directory listing enabled",
+        "directory indexing",
+        "directory browsing"
+    ],
+
+    3: [
+        "information disclosure",
+        "exposed error messages",
+        "error message disclosure",
+        "sensitive information disclosure",
+        "information leakage"
+    ],
+
+    4: [
+        "missing security headers",
+        "security headers",
+        "missing http security headers",
+        "improper security header configuration"
+    ]
+
+};
+
+
+function normalizeAnswer(value) {
+
+    return value
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?]/g, "")
+        .replace(/\s+/g, " ");
+
+}
+
+
+function checkAnswer(number) {
+
+    if (completed[number - 1]) return;
+
+    const input =
+        document.getElementById("answer" + number);
+
+    const feedback =
+        document.getElementById("feedback" + number);
+
+    const retryButton =
+        document.getElementById("retry" + number);
+
+    const userAnswer = normalizeAnswer(input.value);
+
+    if (!userAnswer) {
+
+        feedback.className = "feedback incorrect";
+
+        feedback.innerText =
+            "Please enter an answer before submitting.";
+
+        return;
+
+    }
+
+    const isCorrect = answers[number].some(function(answer) {
+
+        return normalizeAnswer(answer) === userAnswer;
+
+    });
+
+
+    if (isCorrect) {
+
+        completed[number - 1] = true;
+
+        feedback.className = "feedback correct";
+
+        feedback.innerText =
+            "Correct! Excellent work. You have completed this mission.";
+
+        document.getElementById("solution" + number).style.display =
+            "block";
+
+        retryButton.style.display = "none";
+
+        input.disabled = true;
+
+        updateProgress();
+
+        updateNavigation();
+
+    } else {
+
+        attempts[number - 1]++;
+
+        feedback.className = "feedback incorrect";
+
+        if (attempts[number - 1] < 2) {
+
+            feedback.innerText =
+                "Incorrect answer. You have one more attempt. Try again!";
+
+        } else {
+
+            document.getElementById("solution" + number).style.display =
+                "block";
+
+            feedback.innerText =
+                "Incorrect answer. Review the explanation above and click Try Again when you are ready to submit another answer.";
+
+            retryButton.style.display = "inline-block";
+
+        }
+
+    }
+
+}
+
+
+// ======================================
+// RETRY ANSWER
+// ======================================
+
+function retryAnswer(number) {
+
+    if (completed[number - 1]) return;
+
+    const input =
+        document.getElementById("answer" + number);
+
+    const feedback =
+        document.getElementById("feedback" + number);
+
+    const retryButton =
+        document.getElementById("retry" + number);
+
+    input.value = "";
+
+    input.disabled = false;
+
+    retryButton.style.display = "none";
+
+    feedback.className = "feedback incorrect";
+
+    feedback.innerText =
+        "Review the explanation above, then enter your answer again.";
+
+    input.focus();
+
+}
+
+
+// ======================================
+// HINT
+// ======================================
+
+function showHint(number) {
+
+    document.getElementById("hint" + number).style.display =
+        "block";
+
+}
+
+
+// ======================================
+// PROGRESS
+// ======================================
+
+function updateProgress() {
+
+    const count = completed.filter(Boolean).length;
+
+    document.getElementById("progressText").innerText =
+        "Completed Missions: " + count + " / " + totalMissions;
+
+    document.getElementById("progressFill").style.width =
+        (count / totalMissions * 100) + "%";
+
+}
+
+
+// ======================================
+// RESET WEBSITE
+// ======================================
+
+function resetWebsite() {
+
+    window.currentRestrictedFile = null;
+
+    renderWebsitePage("home");
+
+}
+
+
+// ======================================
+// NAVIGATION
+// ======================================
+
+function updateNavigation() {
+
+    document.getElementById("previousBtn").disabled =
+        currentMission === 1;
+
+    const nextButton =
+        document.getElementById("nextBtn");
+
+    nextButton.disabled =
+        !completed[currentMission - 1];
+
+    if (currentMission === 4) {
+
+        nextButton.innerText = "View Results";
+
+    } else {
+
+        nextButton.innerText = "Next Mission";
+
+    }
+
+}
+
+
+function displayMission(number) {
+
+    currentMission = number;
+
+    document.querySelectorAll(".mission").forEach(function(mission) {
+
+        mission.classList.remove("active");
+
+    });
+
+    document.getElementById("mission" + number).classList.add("active");
+
+    updateNavigation();
+
+}
+
+
+function nextMission() {
+
+    if (!completed[currentMission - 1]) return;
+
+    resetWebsite();
+
+    if (currentMission < totalMissions) {
+
+        displayMission(currentMission + 1);
+
+    } else {
+
+        showResults();
+
+    }
+
+}
+
+
+function previousMission() {
+
+    if (currentMission > 1) {
+
+        resetWebsite();
+
+        displayMission(currentMission - 1);
+
+    }
+
+}
+
+
+// ======================================
+// RESULTS
+// ======================================
+
+function showResults() {
+
+    const score = completed.filter(Boolean).length;
+
+    const percentage =
+        Math.round((score / totalMissions) * 100);
+
+    document.getElementById("scoreDisplay").innerText =
+        score + " / " + totalMissions;
+
+    document.getElementById("percentageDisplay").innerText =
+        percentage + "% Completion";
+
+    document.getElementById("completionPopup").style.display =
+        "flex";
+
+}
+
+
+function retakeLab() {
+
+    completed = [false, false, false, false];
+
+    attempts = [0, 0, 0, 0];
+
+    currentMission = 1;
+
+    for (let i = 1; i <= totalMissions; i++) {
+
+        document.getElementById("answer" + i).value = "";
+
+        document.getElementById("answer" + i).disabled = false;
+
+        document.getElementById("feedback" + i).style.display = "none";
+
+        document.getElementById("feedback" + i).className = "feedback";
+
+        document.getElementById("hint" + i).style.display = "none";
+
+        document.getElementById("solution" + i).style.display = "none";
+
+        document.getElementById("retry" + i).style.display = "none";
+
+    }
+
+    document.getElementById("credentialCopyMessage").innerText = "";
+
+    document.getElementById("completionPopup").style.display = "none";
+
+    updateProgress();
+
+    resetWebsite();
+
+    displayMission(1);
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function returnToTheory() {
+
+    window.location.href = "/learn/security-misconfigurations";
+
+}
+
+
+function continueToQuiz() {
+
+    window.location.href = "/quiz";
+
+}
+
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+loadWebsite();
+
+displayMission(1);
+
+</script>
+
+</body>
+</html>

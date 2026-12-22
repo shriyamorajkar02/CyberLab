@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconnaissance Lab | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        .topbar {
+            padding: 18px 25px;
+            background: #111c30;
+            border-bottom: 1px solid #263650;
+        }
+
+        .topbar h2 {
+            color: #00d4ff;
+            margin-bottom: 6px;
+        }
+
+        .topbar p {
+            color: #aab8cc;
+            font-size: 14px;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            padding: 18px;
+            align-items: start;
+        }
+
+        .website-panel {
+            position: sticky;
+            top: 15px;
+            height: calc(100vh - 30px);
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-heading {
+            background: #16243b;
+            padding: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-heading h3 {
+            font-size: 15px;
+        }
+
+        .reset-button {
+            background: #00bcd4;
+            color: #07111f;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .website-panel iframe {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: none;
+            background: white;
+        }
+
+        .command-panel {
+            background: #111c30;
+            border: 1px solid #263650;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .command-panel h2 {
+            color: #00d4ff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #aab8cc;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mission-card {
+            background: #182740;
+            padding: 15px;
+            border: 1px solid #30435f;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .mission-card.completed {
+            border: 2px solid #28d17c;
+        }
+
+        .mission-card h3 {
+            margin-bottom: 7px;
+            font-size: 16px;
+        }
+
+        .mission-card p {
+            color: #aab8cc;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .mission-button {
+            background: #00bcd4;
+            color: #07111f;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .guide-box {
+            background: #0b1729;
+            border: 1px solid #30435f;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .guide-box h3 {
+            color: #00d4ff;
+            margin-bottom: 12px;
+        }
+
+        .guide-box p {
+            color: #c2cede;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .command-example {
+            background: #050b14;
+            border: 1px solid #30435f;
+            padding: 12px;
+            border-radius: 6px;
+            color: #28d17c;
+            font-family: monospace;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+            margin-bottom: 12px;
+        }
+
+        .command-input {
+            width: 100%;
+            padding: 12px;
+            background: #050b14;
+            border: 1px solid #3b526f;
+            color: #28d17c;
+            border-radius: 6px;
+            outline: none;
+            font-family: monospace;
+            margin-bottom: 10px;
+        }
+
+        .action-button {
+            background: #00bcd4;
+            color: #07111f;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-right: 7px;
+            margin-bottom: 8px;
+        }
+
+        .clear-button {
+            background: #34445e;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .terminal {
+            background: #050b14;
+            border: 1px solid #30435f;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 18px;
+            min-height: 150px;
+        }
+
+        .terminal h3 {
+            color: #28d17c;
+            margin-bottom: 12px;
+        }
+
+        #terminalOutput {
+            color: #c4f5d8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        #terminalExplanation {
+            color: #aab8cc;
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .challenge {
+            display: none;
+            background: #182740;
+            border: 1px solid #00bcd4;
+            border-radius: 8px;
+            padding: 17px;
+            margin-top: 18px;
+        }
+
+        .challenge h3 {
+            color: #00d4ff;
+            margin-bottom: 12px;
+        }
+
+        .challenge p {
+            color: #e0e8f2;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .challenge input {
+            width: 100%;
+            padding: 12px;
+            background: #050b14;
+            border: 1px solid #526783;
+            border-radius: 5px;
+            color: white;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .challenge input:disabled {
+            opacity: 0.6;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .correct {
+            color: #28d17c;
+        }
+
+        .incorrect {
+            color: #ff7777;
+        }
+
+        #retryButton,
+        #showAnswerButton {
+            display: none;
+            background: #ffd166;
+            color: #172033;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #nextMissionButton {
+            display: none;
+            width: 100%;
+            background: #28d17c;
+            color: #07111f;
+            border: none;
+            padding: 13px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-top: 18px;
+        }
+
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .popup-box {
+            background: #16243b;
+            border: 1px solid #00d4ff;
+            border-radius: 15px;
+            padding: 35px;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .popup-box .emoji {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .popup-box h2 {
+            color: #28d17c;
+            margin-bottom: 15px;
+        }
+
+        .popup-box p {
+            color: #c2cede;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .popup-box a {
+            display: block;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .home-link {
+            background: #34445e;
+            color: white;
+        }
+
+        .next-link {
+            background: #00bcd4;
+            color: #07111f;
+        }
+
+        @media(max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+
+            .website-panel {
+                position: relative;
+                top: auto;
+                height: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <h2>CyberLab | Reconnaissance Practice Lab</h2>
+        <p>Learn how to gather information about a website using basic reconnaissance commands.</p>
+    </div>
+
+    <div class="workspace">
+
+        <!-- LEFT: DEMO WEBSITE -->
+
+        <div class="website-panel">
+
+            <div class="panel-heading">
+                <h3>Target Website: TechNova Solutions</h3>
+
+                <button class="reset-button" onclick="resetWebsite()">
+                    Reset Website View
+                </button>
+            </div>
+
+            <iframe id="targetFrame" src="/demo-site"></iframe>
+
+        </div>
+
+        <!-- RIGHT: COMMAND CENTRE -->
+
+        <div class="command-panel">
+
+            <h2>Reconnaissance Command Centre</h2>
+
+            <p class="subtitle">
+                Complete all four missions to finish this practical lab.
+            </p>
+
+            <!-- MISSION 1 -->
+
+            <div class="mission-card" id="card-headers">
+                <h3>Mission 1: Inspect HTTP Headers</h3>
+
+                <p>
+                    Discover information returned by the web server,
+                    including the Content-Type header.
+                </p>
+
+                <button class="mission-button" onclick="selectTask('headers')">
+                    Start Mission
+                </button>
+            </div>
+
+            <!-- MISSION 2 -->
+
+            <div class="mission-card" id="card-source">
+                <h3>Mission 2: Inspect Website Source</h3>
+
+                <p>
+                    Examine the HTML source code and identify metadata.
+                </p>
+
+                <button class="mission-button" onclick="selectTask('source')">
+                    Start Mission
+                </button>
+            </div>
+
+            <!-- MISSION 3 -->
+
+            <div class="mission-card" id="card-links">
+                <h3>Mission 3: Discover Website Links</h3>
+
+                <p>
+                    Find hyperlinks present in the target website.
+                </p>
+
+                <button class="mission-button" onclick="selectTask('links')">
+                    Start Mission
+                </button>
+            </div>
+
+            <!-- MISSION 4 -->
+
+            <div class="mission-card" id="card-robots">
+                <h3>Mission 4: Inspect robots.txt</h3>
+
+                <p>
+                    Discover the instructions provided for search engine crawlers.
+                </p>
+
+                <button class="mission-button" onclick="selectTask('robots')">
+                    Start Mission
+                </button>
+            </div>
+
+            <!-- COMMAND GUIDE -->
+
+            <div class="guide-box">
+
+                <h3 id="taskTitle">Welcome to the Command Centre</h3>
+
+                <p id="taskDescription">
+                    Select a mission above to understand the task and the
+                    command you will use.
+                </p>
+
+                <p id="commandExplanation"></p>
+
+                <div class="command-example" id="commandExample">
+                    Your command will appear here.
+                </div>
+
+                <input
+                    type="text"
+                    id="commandInput"
+                    class="command-input"
+                    placeholder="Type the command here..."
+                    autocomplete="off"
+                >
+
+                <button class="action-button" onclick="executeCommand()">
+                    Execute Command
+                </button>
+
+                <button class="clear-button" onclick="clearTerminal()">
+                    Clear Terminal
+                </button>
+
+            </div>
+
+            <!-- TERMINAL -->
+
+            <div class="terminal">
+
+                <h3>Terminal Output</h3>
+
+                <div id="terminalOutput">
+                    Waiting for your command...
+                </div>
+
+                <div id="terminalExplanation"></div>
+
+            </div>
+
+            <!-- CHALLENGE -->
+
+            <div class="challenge" id="challenge">
+
+                <h3>Mission Challenge</h3>
+
+                <p id="challengeQuestion"></p>
+
+                <input
+                    type="text"
+                    id="challengeAnswer"
+                    placeholder="Type your answer here..."
+                    autocomplete="off"
+                >
+
+                <button
+                    class="action-button"
+                    id="submitAnswerButton"
+                    onclick="checkChallenge()"
+                >
+                    Submit Answer
+                </button>
+
+                <button
+                    id="retryButton"
+                    onclick="retryChallenge()"
+                >
+                    ↻ Try Again
+                </button>
+
+                <button
+                    id="showAnswerButton"
+                    onclick="showChallengeAnswer()"
+                >
+                    Show Answer
+                </button>
+
+                <div class="feedback" id="challengeFeedback"></div>
+                <div class="feedback" id="revealedAnswer"></div>
+
+            </div>
+
+            <!-- NEXT MISSION -->
+
+            <button id="nextMissionButton" onclick="goToNextMission()">
+                Next Mission →
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let currentTask = null;
+        let incorrectAttempts = 0;
+
+        const completedMissions = new Set();
+
+        const missionOrder = [
+            "headers",
+            "source",
+            "links",
+            "robots"
+        ];
+
+        // MISSION INFORMATION
+
+        const missions = {
+
+            headers: {
+                title: "Mission 1: Inspect HTTP Headers",
+
+                description:
+                    "HTTP headers contain useful information about communication between a browser and a web server. In this mission, you will inspect the headers returned by our local demo website.",
+
+                explanation:
+                    "The curl -I command requests the response headers without displaying the complete webpage.",
+
+                command:
+                    "curl -I http://127.0.0.1:5000/demo-site",
+
+                question:
+                    "Look at your terminal output. Which header tells you what type of content the server is sending?",
+
+                answer: "content-type"
+            },
+
+            source: {
+                title: "Mission 2: Inspect Website Source",
+
+                description:
+                    "Websites are built using HTML. By inspecting the HTML source, you can discover information such as page titles, metadata and other elements.",
+
+                explanation:
+                    "The curl command retrieves the HTML source code of the local demo website.",
+
+                command:
+                    "curl http://127.0.0.1:5000/demo-site",
+
+                question:
+                    "Look at the HTML source displayed above. Which HTML tag is used to provide metadata about the webpage?",
+
+                answer: "meta"
+            },
+
+            links: {
+                title: "Mission 3: Discover Website Links",
+
+                description:
+                    "Websites contain hyperlinks that connect different pages or sections. In this mission, you will identify the links present in the website.",
+
+                explanation:
+                    "This command retrieves the HTML and extracts the href attributes from hyperlinks.",
+
+                command:
+                    "curl http://127.0.0.1:5000/demo-site | grep -o 'href=\"[^\"]*\"'",
+
+                question:
+                    "Look at the links displayed in the terminal. Which HTML attribute contains the destination of a hyperlink?",
+
+                answer: "href"
+            },
+
+            robots: {
+                title: "Mission 4: Inspect robots.txt",
+
+                description:
+                    "The robots.txt file provides instructions to web crawlers about which areas of a website they may or may not access.",
+
+                explanation:
+                    "This command retrieves the robots.txt file from our local demo website.",
+
+                command:
+                    "curl http://127.0.0.1:5000/robots.txt",
+
+                question:
+                    "What is the name of the file you just inspected?",
+
+                answer: "robots.txt"
+            }
+
+        };
+
+        // SELECT MISSION
+
+        function selectTask(task) {
+
+            currentTask = task;
+            incorrectAttempts = 0;
+
+            const mission = missions[task];
+
+            document.getElementById("taskTitle").textContent =
+                mission.title;
+
+            document.getElementById("taskDescription").textContent =
+                mission.description;
+
+            document.getElementById("commandExplanation").textContent =
+                mission.explanation;
+
+            document.getElementById("commandExample").textContent =
+                mission.command;
+
+            document.getElementById("commandInput").value = "";
+
+            document.getElementById("terminalOutput").textContent =
+                "Waiting for your command...";
+
+            document.getElementById("terminalExplanation").textContent = "";
+
+            document.getElementById("challenge").style.display = "none";
+
+            document.getElementById("challengeAnswer").value = "";
+            document.getElementById("challengeAnswer").disabled = false;
+
+            document.getElementById("submitAnswerButton").disabled = false;
+
+            document.getElementById("retryButton").style.display = "none";
+            document.getElementById("showAnswerButton").style.display = "none";
+            document.getElementById("revealedAnswer").textContent = "";
+
+            document.getElementById("challengeFeedback").textContent = "";
+
+            document.getElementById("nextMissionButton").style.display = "none";
+
+            document.getElementById("commandInput").focus();
+        }
+
+        // EXECUTE COMMAND
+
+        async function executeCommand() {
+
+            if (!currentTask) {
+                alert("Please select a mission first.");
+                return;
+            }
+
+            const command =
+                document.getElementById("commandInput").value.trim();
+
+            if (!command) {
+                alert("Please type the command first.");
+                return;
+            }
+
+            const mission = missions[currentTask];
+
+            if (command !== mission.command) {
+
+                document.getElementById("terminalOutput").textContent =
+                    "Command not recognised. Please check the command shown above and try again.";
+
+                document.getElementById("terminalExplanation").textContent =
+                    "CyberLab only accepts the predefined commands for this training environment.";
+
+                return;
+            }
+
+            document.getElementById("challenge").style.display = "none";
+            incorrectAttempts = 0;
+
+            document.getElementById("showAnswerButton").style.display = "none";
+            document.getElementById("revealedAnswer").textContent = "";
+
+            document.getElementById("retryButton").style.display = "none";
+
+            document.getElementById("nextMissionButton").style.display = "none";
+
+            document.getElementById("terminalOutput").textContent =
+                "Executing command...";
+
+            document.getElementById("terminalExplanation").textContent = "";
+
+            try {
+
+                const response = await fetch("/api/terminal", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        command: command
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+
+                    document.getElementById("terminalOutput").textContent =
+                        data.error || "Command failed.";
+
+                    return;
+                }
+
+                document.getElementById("terminalOutput").textContent =
+                    data.output || data.result || "Command completed.";
+
+                document.getElementById("terminalExplanation").textContent =
+                    data.explanation || "";
+
+                // VISUAL WEBSITE HIGHLIGHTS
+
+                const frame = document.getElementById("targetFrame");
+
+                if (frame.contentWindow) {
+
+                    const win = frame.contentWindow;
+
+                    if (typeof win.resetHighlights === "function") {
+                        win.resetHighlights();
+                    }
+
+                    if (currentTask === "headers" &&
+                        typeof win.highlightHeaders === "function") {
+
+                        win.highlightHeaders();
+
+                    } else if (currentTask === "source" &&
+                        typeof win.highlightSource === "function") {
+
+                        win.highlightSource();
+
+                    } else if (currentTask === "links" &&
+                        typeof win.highlightLinks === "function") {
+
+                        win.highlightLinks();
+
+                    } else if (currentTask === "robots" &&
+                        typeof win.highlightRobots === "function") {
+
+                        win.highlightRobots();
+
+                    }
+
+                }
+
+                // SHOW CHALLENGE
+
+                document.getElementById("challengeQuestion").textContent =
+                    mission.question;
+
+                document.getElementById("challengeAnswer").value = "";
+
+                document.getElementById("challengeAnswer").disabled = false;
+
+                document.getElementById("submitAnswerButton").disabled = false;
+
+                document.getElementById("challengeFeedback").textContent = "";
+                document.getElementById("revealedAnswer").textContent = "";
+
+                document.getElementById("showAnswerButton").style.display = "none";
+
+                incorrectAttempts = 0;
+
+                document.getElementById("retryButton").style.display = "none";
+
+                document.getElementById("challenge").style.display = "block";
+
+                document.getElementById("challengeAnswer").focus();
+
+            } catch (error) {
+
+                document.getElementById("terminalOutput").textContent =
+                    "Unable to connect to CyberLab. Please make sure the Flask server is running.";
+
+            }
+
+        }
+
+        // CHECK CHALLENGE ANSWER
+
+        function checkChallenge() {
+
+            if (!currentTask) {
+                return;
+            }
+
+            const answerInput =
+                document.getElementById("challengeAnswer");
+
+            const answer =
+                answerInput.value.trim().toLowerCase();
+
+            const correctAnswer =
+                missions[currentTask].answer.toLowerCase();
+
+            const feedback =
+                document.getElementById("challengeFeedback");
+
+            const retryButton =
+                document.getElementById("retryButton");
+
+            const submitButton =
+                document.getElementById("submitAnswerButton");
+
+            const nextButton =
+                document.getElementById("nextMissionButton");
+
+            if (!answer) {
+
+                feedback.textContent = "Please enter your answer.";
+
+                feedback.className = "feedback incorrect";
+
+                answerInput.focus();
+
+                return;
+            }
+
+            if (answer === correctAnswer) {
+
+                feedback.textContent =
+                    "Correct! Great job. You have successfully completed this mission.";
+
+                feedback.className = "feedback correct";
+
+                answerInput.disabled = true;
+
+                submitButton.disabled = true;
+
+                retryButton.style.display = "none";
+                document.getElementById("showAnswerButton").style.display = "none";
+
+                completedMissions.add(currentTask);
+
+                document.getElementById("card-" + currentTask)
+                    .classList.add("completed");
+
+                if (completedMissions.size === 4) {
+
+                    nextButton.style.display = "none";
+
+                    showCompletionPopup();
+
+                } else {
+
+                    nextButton.style.display = "block";
+
+                }
+
+            } else {
+
+                feedback.textContent =
+                    "That's not quite right. Review the mission output and try again.";
+
+                feedback.className = "feedback incorrect";
+
+                incorrectAttempts++;
+
+                retryButton.style.display = "inline-block";
+
+                if (incorrectAttempts >= 2) {
+                    document.getElementById("showAnswerButton").style.display =
+                        "inline-block";
+                }
+
+                nextButton.style.display = "none";
+
+            }
+
+        }
+
+        // REVEAL ANSWER AFTER TWO INCORRECT ATTEMPTS
+
+        function showChallengeAnswer() {
+
+            if (!currentTask) {
+                return;
+            }
+
+            const correctAnswer = missions[currentTask].answer;
+
+            const answerBox =
+                document.getElementById("revealedAnswer");
+
+            const feedback =
+                document.getElementById("challengeFeedback");
+
+            const answerInput =
+                document.getElementById("challengeAnswer");
+
+            answerBox.textContent =
+                "Correct answer: " + correctAnswer +
+                ". Now type this answer in the box above and click Submit Answer to complete the mission.";
+
+            answerBox.className = "feedback correct";
+
+            feedback.textContent =
+                "The answer is revealed, but the mission is not completed yet.";
+
+            feedback.className = "feedback";
+
+            answerInput.value = "";
+            answerInput.disabled = false;
+
+            document.getElementById("submitAnswerButton").disabled = false;
+
+            document.getElementById("retryButton").style.display = "none";
+
+            answerInput.focus();
+        }
+
+        // RETRY ANSWER
+
+        function retryChallenge() {
+
+            const answerInput =
+                document.getElementById("challengeAnswer");
+
+            answerInput.value = "";
+
+            answerInput.disabled = false;
+
+            document.getElementById("submitAnswerButton").disabled = false;
+
+            document.getElementById("retryButton").style.display = "none";
+
+            const feedback =
+                document.getElementById("challengeFeedback");
+
+            feedback.textContent =
+                "Try again! Look at the mission output for a clue.";
+
+            feedback.className = "feedback";
+
+            answerInput.focus();
+
+        }
+
+        // MOVE TO NEXT MISSION
+
+        function goToNextMission() {
+
+            const currentIndex =
+                missionOrder.indexOf(currentTask);
+
+            const nextTask =
+                missionOrder[currentIndex + 1];
+
+            if (nextTask) {
+
+                selectTask(nextTask);
+
+            }
+
+        }
+
+        // CLEAR TERMINAL
+
+        function clearTerminal() {
+
+            document.getElementById("commandInput").value = "";
+
+            document.getElementById("terminalOutput").textContent =
+                "Terminal cleared.";
+
+            document.getElementById("terminalExplanation").textContent = "";
+
+            document.getElementById("challenge").style.display = "none";
+
+            document.getElementById("challengeAnswer").value = "";
+
+            document.getElementById("challengeAnswer").disabled = false;
+
+            document.getElementById("submitAnswerButton").disabled = false;
+
+            document.getElementById("retryButton").style.display = "none";
+            document.getElementById("showAnswerButton").style.display = "none";
+            document.getElementById("revealedAnswer").textContent = "";
+
+            incorrectAttempts = 0;
+
+            document.getElementById("nextMissionButton").style.display = "none";
+
+            document.getElementById("commandInput").focus();
+
+        }
+
+        // RESET WEBSITE VIEW
+
+        function resetWebsite() {
+
+            const frame =
+                document.getElementById("targetFrame");
+
+            frame.src = "/demo-site";
+
+        }
+
+        // COMPLETION POPUP
+
+        function showCompletionPopup() {
+
+            const overlay = document.createElement("div");
+
+            overlay.className = "popup-overlay";
+
+            overlay.innerHTML = `
+
+                <div class="popup-box">
+
+                    <div class="emoji">🎉</div>
+
+                    <h2>YAY! LAB COMPLETED!</h2>
+
+                    <p>
+                        Congratulations! You've successfully completed
+                        all four Reconnaissance missions.
+
+                        Great job! Keep learning and keep exploring!
+                    </p>
+
+                    <a href="/" class="home-link">
+                        🏠 Back to Home
+                    </a>
+
+                    <a href="/learn/sql-injection" class="next-link">
+                        🚀 Move to Next Module
+                    </a>
+
+                </div>
+
+            `;
+
+            document.body.appendChild(overlay);
+
+        }
+
+    </script>
+
+</body>
+</html>

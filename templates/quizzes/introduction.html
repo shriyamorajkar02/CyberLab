@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction Quiz | CyberLab</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #071525;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .back {
+            color: #00d9ff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #00d9ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b5c4d5;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .quiz-box {
+            background: #10243a;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid #1d405e;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: #b5c4d5;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            background: #263b50;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            background: #00d9ff;
+            height: 100%;
+            width: 0%;
+            transition: 0.3s;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #18334e;
+            color: white;
+            border: 1px solid #31516e;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .option:hover:not(:disabled) {
+            border-color: #00d9ff;
+        }
+
+        .option:disabled {
+            cursor: default;
+        }
+
+        .correct {
+            background: #145b45;
+            border-color: #32d69b;
+        }
+
+        .wrong {
+            background: #652d38;
+            border-color: #ff647c;
+        }
+
+        #feedback {
+            margin-top: 18px;
+            line-height: 1.6;
+            color: #c7d7e8;
+        }
+
+        .next-btn, .home-btn {
+            background: #00c9ed;
+            color: #071525;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .next-btn:hover, .home-btn:hover {
+            background: #ffffff;
+        }
+
+        #result {
+            display: none;
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        #result h2 {
+            color: #00d9ff;
+            font-size: 30px;
+        }
+
+        #final-score {
+            font-size: 25px;
+            margin: 20px 0;
+        }
+
+        .result-message {
+            color: #b5c4d5;
+            line-height: 1.6;
+        }
+
+        .home-btn {
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/learn/introduction" class="back">← Back to Introduction</a>
+
+    <h1>Introduction Quiz</h1>
+
+    <p class="subtitle">
+        Test your understanding of Web Penetration Testing.
+        Answer all five questions to complete this module.
+    </p>
+
+    <div class="quiz-box">
+
+        <div id="quiz">
+
+            <div class="progress-info">
+                <span id="question-number">Question 1 of 5</span>
+                <span id="score-display">Score: 0</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <h2 id="question"></h2>
+
+            <div id="options"></div>
+
+            <p id="feedback"></p>
+
+            <button class="next-btn" id="next-btn"
+                    onclick="nextQuestion()" style="display:none;">
+                Next Question →
+            </button>
+
+        </div>
+
+        <div id="result">
+
+            <h2>Quiz Completed!</h2>
+
+            <p id="final-score"></p>
+
+            <p class="result-message" id="result-message"></p>
+
+            <a href="/learn/reconnaissance" class="home-btn">
+                Continue to Next Module →
+            </a>
+
+            <br>
+
+            <a href="/learn" class="home-btn">
+                Back to Learning Hub
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+    {
+        question: "1. What is Web Penetration Testing?",
+        options: [
+            "Creating websites",
+            "Testing websites for security vulnerabilities",
+            "Designing website layouts",
+            "Managing website content"
+        ],
+        answer: 1,
+        explanation: "Web Penetration Testing involves checking web applications for security weaknesses."
+    },
+
+    {
+        question: "2. Which type of testing provides the tester with complete information about the system?",
+        options: [
+            "Black Box Testing",
+            "Grey Box Testing",
+            "White Box Testing",
+            "Blind Testing"
+        ],
+        answer: 2,
+        explanation: "White Box Testing provides the tester with complete knowledge of the application's internal structure."
+    },
+
+    {
+        question: "3. What is the first phase of a typical penetration testing process?",
+        options: [
+            "Reporting",
+            "Reconnaissance",
+            "Exploitation",
+            "Maintaining Access"
+        ],
+        answer: 1,
+        explanation: "Reconnaissance is the initial information-gathering phase."
+    },
+
+    {
+        question: "4. What is the main purpose of ethical hacking?",
+        options: [
+            "Stealing confidential information",
+            "Damaging computer systems",
+            "Finding security weaknesses with permission",
+            "Accessing websites without authorization"
+        ],
+        answer: 2,
+        explanation: "Ethical hackers identify vulnerabilities with proper authorization to help improve security."
+    },
+
+    {
+        question: "5. What should a penetration tester obtain before testing a website?",
+        options: [
+            "Website password",
+            "Written authorization",
+            "Administrator access",
+            "Personal information"
+        ],
+        answer: 1,
+        explanation: "Written authorization ensures that security testing is permitted and within an agreed scope."
+    }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question-number").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("score-display").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("progress").style.width =
+        `${(currentQuestion / questions.length) * 100}%`;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next-btn").style.display = "none";
+
+    const optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsDiv.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected, button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+
+    const allOptions = document.querySelectorAll(".option");
+
+    allOptions.forEach((option, index) => {
+
+        option.disabled = true;
+
+        if (index === q.answer) {
+            option.classList.add("correct");
+        }
+
+    });
+
+    if (selected === q.answer) {
+
+        score++;
+
+        document.getElementById("feedback").textContent =
+            "Correct! " + q.explanation;
+
+    } else {
+
+        button.classList.add("wrong");
+
+        document.getElementById("feedback").textContent =
+            "Incorrect. " + q.explanation;
+
+    }
+
+    document.getElementById("score-display").textContent =
+        `Score: ${score}`;
+
+    document.getElementById("next-btn").style.display = "inline-block";
+
+    document.getElementById("next-btn").textContent =
+        currentQuestion === questions.length - 1
+        ? "View Results →"
+        : "Next Question →";
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("progress").style.width = "100%";
+
+    document.getElementById("final-score").textContent =
+        `Your Score: ${score} / ${questions.length}`;
+
+    let message = "";
+
+    if (score === 5) {
+        message = "Excellent! You have a strong understanding of the fundamentals.";
+    } else if (score >= 3) {
+        message = "Good job! Review the explanations and keep learning.";
+    } else {
+        message = "Keep practising! You can revisit the Introduction lesson and try again.";
+    }
+
+    document.getElementById("result-message").textContent = message;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
